@@ -1,1 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090a0e" />
+  <meta name="description" content="A shareable student portfolio built with CareerSpace." />
+  <title>CareerSpace — Student Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a0e;
+      --surface: #111319;
+      --surface-2: #171a22;
+      --line: rgba(255,255,255,.10);
+      --muted: #9c9daa;
+      --text: #f5f4f2;
+      --acid: #d9fa71;
+      --lavender: #b7a7ff;
+      --orange: #ff825f;
+      --radius: 22px;
+      --max: 1160px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+    body::before { content:""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .13; background-image: radial-gradient(#fff 0.5px, transparent 0.5px); background-size: 5px 5px; mask-image: linear-gradient(180deg, black, transparent 72%); }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button { color: inherit; }
+    .shell { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(9,10,14,.82); backdrop-filter: blur(18px); }
+    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:760; letter-spacing:-.04em; font-size:18px; }
+    .brand-mark { display:grid; place-items:center; width:30px; height:30px; border-radius:9px; color:#10120a; background:var(--acid); font-size:13px; font-weight:900; transform:rotate(-6deg); }
+    .nav-links { display:flex; align-items:center; gap:28px; color:#b8bac4; font-size:13px; }
+    .nav-links a:hover, .nav-links a:focus-visible { color:var(--acid); }
+    .nav-actions { display:flex; align-items:center; gap:10px; }
+    .nav-actions .button { white-space:nowrap; }
+    .button { display:inline-flex; justify-content:center; align-items:center; gap:9px; border:1px solid var(--line); border-radius:999px; padding:11px 16px; cursor:pointer; background:transparent; font-size:13px; font-weight:700; transition:transform .2s, border-color .2s, background .2s; }
+    .button:hover { transform:translateY(-2px); border-color:rgba(255,255,255,.28); }
+    .button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline:2px solid var(--acid); outline-offset:3px; }
+    .button.primary { background:var(--acid); border-color:var(--acid); color:#12140b; }
+    .button.primary:hover { background:#e5ff91; }
+    .button.small { padding:9px 13px; }
+    .icon { width:16px; height:16px; display:inline-block; flex:none; }
+    main { overflow:hidden; }
+    .hero { min-height:690px; display:grid; grid-template-columns:1.02fr .98fr; align-items:center; gap:34px; padding:72px 0 84px; position:relative; }
+    .hero::after { content:""; position:absolute; width:540px; height:540px; border-radius:50%; right:1%; top:10%; background:radial-gradient(circle, rgba(131,102,255,.16), transparent 67%); filter:blur(12px); pointer-events:none; z-index:-1; }
+    .eyebrow { display:flex; align-items:center; gap:10px; color:var(--acid); font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .eyebrow::before { content:""; height:1px; width:28px; background:currentColor; }
+    .hero-identity { display:flex; flex-wrap:wrap; align-items:center; gap:9px; color:#b9bbc5; font-size:13px; margin-top:25px; }
+    .hero-identity .identity-name { color:var(--text); font-weight:750; }
+    .hero-identity .identity-role { color:var(--lavender); }
+    h1 { font-size:clamp(54px, 7vw, 92px); line-height:.92; letter-spacing:-.08em; margin:22px 0 24px; max-width:650px; font-weight:760; }
+    h1 .serif { color:var(--acid); font-family:Georgia, "Times New Roman", serif; font-weight:400; font-style:italic; letter-spacing:-.075em; }
+    .hero-copy { max-width:510px; color:#b5b7c1; font-size:17px; line-height:1.75; margin:0; }
+    .hero-meta { display:flex; flex-wrap:wrap; gap:9px; margin-top:25px; }
+    .meta-pill { display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); border-radius:999px; padding:8px 11px; color:#c5c6cd; font-size:12px; }
+    .live-dot { width:7px; height:7px; border-radius:50%; background:var(--acid); box-shadow:0 0 12px var(--acid); }
+    .hero-buttons { display:flex; flex-wrap:wrap; gap:11px; margin-top:30px; }
+    .hero-note { margin-top:18px; color:#737681; font-size:11px; }
+    .scene { min-height:470px; position:relative; perspective:1000px; display:grid; place-items:center; isolation:isolate; }
+    .scene-grid { position:absolute; inset:9% -9% 0; opacity:.25; background-image:linear-gradient(rgba(255,255,255,.09) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px); background-size:44px 44px; transform:rotateX(62deg) rotateZ(-15deg) scale(1.15); mask-image:radial-gradient(ellipse,black 5%,transparent 69%); }
+    .orbital { position:absolute; width:370px; height:370px; border:1px solid rgba(255,255,255,.14); border-radius:50%; transform:rotateX(65deg) rotateZ(-18deg); animation:orbit 24s linear infinite; }
+    .orbital::before,.orbital::after { content:""; position:absolute; border:1px solid rgba(255,255,255,.10); border-radius:50%; inset:25px -26px; transform:rotateY(56deg); }
+    .orbital::after { inset:55px -3px; transform:rotateY(-45deg) rotateZ(55deg); }
+    .orbit-dot { position:absolute; width:12px; height:12px; border-radius:50%; background:var(--acid); box-shadow:0 0 25px rgba(217,250,113,.85); left:18%; top:20%; }
+    .portrait-card { position:relative; z-index:2; width:min(310px,76vw); aspect-ratio:.82; border:1px solid rgba(255,255,255,.2); border-radius:150px 150px 28px 28px; background:linear-gradient(145deg,#252238,#14161c 55%,#101114); overflow:hidden; transform:rotateY(-9deg) rotateX(4deg); box-shadow:0 45px 100px rgba(0,0,0,.6), inset 0 1px rgba(255,255,255,.17); animation:float 6s ease-in-out infinite; }
+    .portrait-card::before { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 37%,rgba(183,167,255,.5),transparent 38%),radial-gradient(ellipse at 76% 75%,rgba(217,250,113,.2),transparent 42%),linear-gradient(150deg,transparent 30%,rgba(255,130,95,.17)); }
+    .portrait-card::after { content:""; position:absolute; inset:12px; border:1px solid rgba(255,255,255,.12); border-radius:inherit; }
+    .avatar-art { position:absolute; width:165px; height:220px; bottom:0; left:50%; transform:translateX(-50%); }
+    .avatar-halo { position:absolute; width:185px; height:185px; left:50%; top:8px; transform:translateX(-50%); border-radius:50%; background:linear-gradient(135deg,rgba(183,167,255,.65),rgba(217,250,113,.24)); filter:blur(1px); }
+    .avatar-head { position:absolute; z-index:2; width:87px; height:104px; border-radius:48% 48% 43% 43%; top:27px; left:39px; background:linear-gradient(135deg,#f4c6a6,#a86d59); box-shadow:inset -13px -8px 0 rgba(78,42,44,.18); }
+    .avatar-hair { position:absolute; z-index:3; width:92px; height:55px; top:19px; left:36px; border-radius:60% 55% 22% 20%; background:#17161e; transform:rotate(-6deg); }
+    .avatar-hair::after { content:""; position:absolute; width:30px; height:47px; right:-1px; top:24px; background:#17161e; border-radius:30% 80% 20% 20%; transform:rotate(-10deg); }
+    .avatar-body { position:absolute; z-index:1; width:160px; height:125px; bottom:-25px; left:2px; border-radius:75px 75px 0 0; background:linear-gradient(120deg,#d8d1fa,#8781b9 52%,#46445f); }
+    .avatar-body::before { content:""; position:absolute; width:44px; height:65px; left:58px; top:0; background:#eeeafc; clip-path:polygon(0 0,100% 0,70% 100%); }
+    .float-card { position:absolute; z-index:3; background:rgba(20,22,29,.85); border:1px solid rgba(255,255,255,.15); border-radius:14px; padding:12px 14px; box-shadow:0 16px 36px rgba(0,0,0,.35); backdrop-filter:blur(10px); animation:float 5.4s ease-in-out infinite; }
+    .float-card strong { display:block; font-size:13px; }
+    .float-card span { display:block; color:#9c9daa; font-size:10px; margin-top:2px; }
+    .float-card.project { left:-1%; top:18%; animation-delay:-1.5s; }
+    .float-card.project b { color:var(--lavender); font-size:10px; display:block; margin-bottom:6px; text-transform:uppercase; letter-spacing:.1em; }
+    .float-card.availability { right:-2%; bottom:16%; animation-delay:-3s; }
+    .availability .live-dot { display:inline-block; margin-right:6px; }
+    .scene-caption { position:absolute; bottom:1%; right:2%; color:#7d808b; font:10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:.08em; text-transform:uppercase; }
+    @keyframes orbit { to { transform:rotateX(65deg) rotateZ(342deg); } }
+    @keyframes float { 0%,100% { translate:0 0; } 50% { translate:0 -10px; } }
+    .section { padding:92px 0; border-top:1px solid rgba(255,255,255,.08); }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-bottom:34px; }
+    .section-kicker { color:var(--acid); text-transform:uppercase; font-size:10px; letter-spacing:.17em; font-weight:800; }
+    h2 { margin:9px 0 0; font-size:clamp(33px,4vw,52px); letter-spacing:-.06em; line-height:1.05; }
+    .section-intro { max-width:390px; color:var(--muted); margin:0; font-size:14px; }
+    .projects-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .project-card { position:relative; overflow:hidden; min-height:350px; padding:25px; display:flex; flex-direction:column; justify-content:space-between; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); transition:transform .3s,border-color .3s; }
+    .project-card:hover { transform:translateY(-5px); border-color:rgba(217,250,113,.43); }
+    .project-art { height:180px; position:relative; overflow:hidden; border-radius:15px; background:#191a24; margin-bottom:22px; display:grid; place-items:center; }
+    .project-art.one { background:radial-gradient(circle at 70% 20%,#7162b8,transparent 35%),linear-gradient(135deg,#202334,#101116 70%); }
+    .project-art.two { background:radial-gradient(circle at 35% 60%,rgba(217,250,113,.23),transparent 30%),linear-gradient(140deg,#1b2420,#111317 70%); }
+    .browser-card { width:70%; border:1px solid rgba(255,255,255,.2); border-radius:10px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,.45); transform:rotate(-5deg); background:#12141a; }
+    .browser-top { height:15px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:4px; padding-left:8px; }
+    .browser-top i { width:4px;height:4px;border-radius:50%;background:#777; }
+    .browser-content { padding:12px; }
+    .mini-title { height:9px;width:57%;border-radius:5px;background:var(--acid);opacity:.8;margin-bottom:9px; }
+    .mini-line { height:4px;width:90%;border-radius:5px;background:#555a68;margin:5px 0; }
+    .mini-line.short { width:57%; }
+    .mini-pills { display:flex;gap:4px;margin-top:11px; }
+    .mini-pills i { width:26px;height:8px;border-radius:99px;background:#35394a; }
+    .project-art.two .browser-card { transform:rotate(5deg); }
+    .project-art.two .mini-title { background:#d4a9ff; }
+    .project-number { position:absolute; top:15px; left:17px; font-size:10px; color:#c5c7d0; letter-spacing:.13em; }
+    .project-info { display:flex; justify-content:space-between; align-items:flex-start; gap:15px; }
+    .project-info h3 { margin:0 0 7px; font-size:21px; letter-spacing:-.04em; }
+    .project-info p { margin:0; color:var(--muted); font-size:13px; max-width:400px; }
+    .project-arrow { color:var(--acid); font-size:20px; }
+    .tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:15px; }
+    .tag { border:1px solid var(--line); border-radius:999px; padding:5px 9px; color:#c3c5ce; font-size:10px; }
+    .case-story { margin-top:18px; border-top:1px solid var(--line); padding-top:12px; }
+    .case-story summary { cursor:pointer; color:var(--acid); font-size:11px; font-weight:750; }
+    .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; padding-top:13px; }
+    .story-grid div { font-size:11px; color:var(--muted); }
+    .story-grid b { display:block; color:var(--text); margin-bottom:3px; font-size:10px; text-transform:uppercase; letter-spacing:.08em; }
+    .skills-layout { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+    .skill-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; min-height:215px; }
+    .skill-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:19px; }
+    .skill-head h3 { margin:0; font-size:15px; }
+    .skill-index { color:#737681; font-size:10px; font-family:ui-monospace,monospace; }
+    .skill-card.primary-skill { border-color:rgba(217,250,113,.3); background:linear-gradient(145deg,rgba(217,250,113,.07),var(--surface) 55%); }
+    .skill-chips { display:flex; gap:8px; flex-wrap:wrap; }
+    .skill-wrap { display:inline-flex; align-items:center; border:1px solid rgba(255,255,255,.09); border-radius:10px; background:#20232c; overflow:hidden; }
+    .skill-chip { background:transparent; border:0; border-radius:0; padding:7px 9px; color:#e0e1e7; font-size:11px; cursor:pointer; }
+    .skill-chip::after { content:attr(data-status-label); color:var(--acid); font-size:9px; margin-left:5px; }
+    .skill-chip[data-status="Learning"]::after { color:#ffc47d; }
+    .skill-chip[data-status="Practiced"]::after { color:#9dcaff; }
+    .skill-chip[data-status="Project-tested"]::after { color:var(--acid); }
+    .evidence-link { padding:6px 7px; color:var(--acid); border-left:1px solid var(--line); font-size:10px; }
+    .skill-help { color:var(--muted); font-size:11px; margin:-17px 0 22px; }
+    .primary-skill .skill-chip { background:rgba(217,250,113,.1); border-color:rgba(217,250,113,.15); }
+    .journey-grid { display:grid; grid-template-columns:1fr 1fr; gap:38px; }
+    .timeline { border-left:1px solid rgba(255,255,255,.14); margin:8px 0 0 7px; padding-left:24px; }
+    .timeline-item { position:relative; padding:0 0 27px; }
+    .timeline-item:last-child { padding-bottom:0; }
+    .timeline-item::before { content:""; position:absolute; width:9px;height:9px;border-radius:50%;left:-29px;top:7px;background:var(--acid);box-shadow:0 0 15px rgba(217,250,113,.5); }
+    .timeline-date { color:var(--acid); font-size:10px; letter-spacing:.1em; text-transform:uppercase; }
+    .timeline-item h3 { font-size:16px; margin:5px 0 3px; }
+    .timeline-item p { color:var(--muted); margin:0; font-size:12px; }
+    .contact-panel { border:1px solid var(--line); border-radius:30px; padding:clamp(28px,5vw,55px); display:flex; justify-content:space-between; align-items:center; gap:25px; background:radial-gradient(ellipse at 85% 50%,rgba(183,167,255,.14),transparent 45%),var(--surface); }
+    .contact-panel h2 { max-width:620px; }
+    .contact-panel p { color:var(--muted); margin:12px 0 0; }
+    .credential-card { border:1px solid var(--line); border-radius:14px; background:var(--surface); padding:18px; }
+    .credential-list { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .credential-card strong { display:block; font-size:14px; }
+    .credential-card span { display:block; color:var(--muted); font-size:11px; margin:5px 0 12px; }
+    .credential-card a { color:var(--acid); font-size:11px; font-weight:700; }
+    .empty-credentials { border:1px dashed var(--line); border-radius:16px; padding:23px; color:var(--muted); font-size:13px; }
+    .tailor-banner { display:none; position:sticky; top:76px; z-index:15; padding:10px 18px; background:var(--acid); color:#10120a; font-size:12px; text-align:center; font-weight:700; }
+    body.tailored .tailor-banner { display:flex; flex-direction:column; align-items:center; gap:6px; }
+    .match-highlight { outline:2px solid var(--acid) !important; outline-offset:3px; box-shadow:0 0 25px rgba(217,250,113,.18); }
+    .match-dim { opacity:.48; }
+    .preview-pill { display:none; position:fixed; z-index:30; bottom:16px; right:16px; background:var(--acid); color:#111; border-radius:999px; padding:9px 13px; font-size:11px; font-weight:800; }
+    body.preview-mode #editOpen, body.preview-mode #shareButton, body.preview-mode #settingsOpen { display:none; }
+    body.preview-mode #previewButton { background:var(--acid); color:#15170f; }
+    body.preview-mode .preview-pill { display:block; }
+    body.theme-clean { color-scheme:light; --bg:#f5f5f0; --surface:#fff; --surface-2:#eceee9; --line:rgba(27,32,40,.16); --muted:#5f6570; --text:#171a20; --acid:#557400; --lavender:#5c45ad; --orange:#c5482e; }
+    body.theme-clean::before { opacity:.035; }
+    body.theme-clean .topbar { background:rgba(245,245,240,.9); border-color:var(--line); }
+    body.theme-clean .nav-links,.theme-clean .hero-copy,.theme-clean .meta-pill,.theme-clean .section-intro,.theme-clean .project-info p,.theme-clean .timeline-item p,.theme-clean .contact-panel p,.theme-clean footer { color:#5f6570; }
+    body.theme-clean .project-card,.theme-clean .skill-card,.theme-clean .contact-panel,.theme-clean .credential-card { box-shadow:0 12px 32px rgba(28,34,42,.06); }
+    body.theme-clean .skill-wrap { background:#f0f1ed; border-color:#d8dad3; }
+    body.theme-clean .skill-chip { color:#252932; }
+    body.theme-clean .tag { color:#333944; }
+    body.theme-clean .float-card { color:#f5f4f2; }
+    body.theme-clean .field input,.theme-clean .field textarea { background:#fff; color:#171a20; }
+    body.theme-clean .button:not(.primary) { color:#20242c; }
+    body.theme-clean .button.primary { color:#fff; }
+    body.no-3d .scene-grid,body.no-3d .orbital { display:none; }
+    body.no-3d .portrait-card { transform:none; animation:none; border-radius:24px; }
+    body.no-3d .float-card { animation:none; }
+    body.motion-off *,body.motion-off *::before,body.motion-off *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    body.high-contrast { --line:rgba(255,255,255,.38); --muted:#d0d2da; --text:#fff; }
+    body.theme-clean.high-contrast { --line:rgba(0,0,0,.45); --muted:#333; --text:#000; }
+    .settings-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:22px; }
+    .settings-control { border:1px solid var(--line); border-radius:13px; padding:14px; }
+    .settings-control label { display:block; font-size:12px; font-weight:750; margin-bottom:8px; }
+    .settings-control select { width:100%; border:1px solid var(--line); border-radius:9px; background:var(--bg); color:var(--text); padding:9px; }
+    .settings-control p { color:var(--muted); font-size:10px; margin:6px 0 0; }
+    .settings-actions { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:9px; }
+    .qr-preview { width:220px; height:220px; display:block; margin:16px auto; background:white; padding:10px; border-radius:12px; }
+    .tailor-breakdown { display:grid; gap:4px; margin-top:8px; font-weight:500; text-align:left; }
+    .tailor-breakdown p { margin:0; font-size:12px; }
+    .recruiter-snapshot { padding:24px; max-height:65vh; overflow:auto; }
+    .snapshot-top { padding-bottom:18px; border-bottom:1px solid var(--line); }
+    .snapshot-top h3 { margin:0; font-size:27px; letter-spacing:-.04em; }
+    .snapshot-top p { margin:5px 0 0; color:var(--muted); font-size:13px; }
+    .snapshot-block { padding:15px 0; border-bottom:1px solid var(--line); }
+    .snapshot-block h4 { color:var(--acid); margin:0 0 7px; font-size:10px; text-transform:uppercase; letter-spacing:.13em; }
+    .snapshot-intro { margin:0 0 7px; font-size:18px; font-weight:750; }
+    .snapshot-block h3 { color:var(--acid); margin:0 0 7px; font-size:10px; text-transform:uppercase; letter-spacing:.13em; }
+    .snapshot-block p,.snapshot-block li { color:var(--muted); font-size:12px; margin:4px 0; }
+    .snapshot-block ul { margin:0; padding-left:18px; }
+    .snapshot-links { display:flex; flex-wrap:wrap; gap:9px; }
+    .snapshot-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:9px; padding:0 24px 22px; }
+    footer { padding:30px 0 38px; color:#777a85; font-size:11px; }
+    .footer-row { display:flex; justify-content:space-between; gap:16px; align-items:center; border-top:1px solid var(--line); padding-top:20px; }
+    .socials { display:flex; gap:17px; }
+    .socials a:hover { color:var(--acid); }
+    .toast { position:fixed; z-index:50; bottom:22px; left:50%; translate:-50% 20px; opacity:0; pointer-events:none; transition:.25s; background:#eef7d5; color:#16180e; padding:11px 15px; border-radius:999px; font-size:12px; font-weight:700; box-shadow:0 10px 40px #0008; }
+    .toast.show { opacity:1; translate:-50% 0; }
+    dialog { width:min(600px,calc(100% - 28px)); max-height:88vh; overflow:auto; border:1px solid rgba(255,255,255,.17); border-radius:22px; padding:0; color:var(--text); background:#111319; box-shadow:0 35px 100px #000b; }
+    dialog::backdrop { background:rgba(0,0,0,.72); backdrop-filter:blur(6px); }
+    .dialog-head { position:sticky; top:0; display:flex; justify-content:space-between; align-items:center; padding:20px 22px; background:rgba(17,19,25,.94); border-bottom:1px solid var(--line); z-index:1; }
+    .dialog-head h2 { margin:0; font-size:21px; }
+    .icon-button { border:1px solid var(--line); background:transparent; border-radius:50%; width:34px;height:34px;cursor:pointer; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:22px; }
+    .field { display:flex; flex-direction:column; gap:6px; }
+    .field.full { grid-column:1/-1; }
+    .field label { font-size:11px; color:#c0c2cc; font-weight:700; }
+    .field input,.field textarea { border:1px solid var(--line); border-radius:10px; padding:11px 12px; color:var(--text); background:#0b0d12; font-size:13px; }
+    .field textarea { resize:vertical; min-height:84px; }
+    .form-actions { grid-column:1/-1; display:flex; justify-content:flex-end; gap:9px; padding-top:5px; }
+    @media (max-width:850px) {
+      .nav-links { display:none; }
+      .hero { grid-template-columns:1fr; padding:64px 0 55px; }
+      .hero-copy { max-width:650px; }
+      .scene { min-height:440px; margin-top:-8px; }
+      .skills-layout { grid-template-columns:1fr; }
+      .skill-card { min-height:auto; }
+    }
+    @media (max-width:600px) {
+      .shell { width:min(100% - 30px,var(--max)); }
+      .nav { min-height:66px; }
+      .nav-actions .button:first-child { display:none; }
+      .nav-actions { gap:6px; }
+      .nav-actions .button { padding:8px 10px; font-size:11px; }
+      .brand { font-size:16px; }
+      .hero { padding:53px 0 44px; gap:18px; }
+      h1 { font-size:clamp(50px,14vw,70px); }
+      .hero-copy { font-size:15px; }
+      .scene { min-height:365px; }
+      .orbital { width:290px;height:290px; }
+      .portrait-card { width:240px; }
+      .float-card.project { left:0; top:12%; }
+      .float-card.availability { right:0; bottom:12%; }
+      .section { padding:66px 0; }
+      .section-head { align-items:flex-start; flex-direction:column; gap:13px; }
+      .projects-grid,.journey-grid { grid-template-columns:1fr; }
+      .credential-list { grid-template-columns:1fr; }
+      .story-grid,.settings-grid { grid-template-columns:1fr; }
+      .settings-actions { grid-column:auto; }
+      .project-card { min-height:330px; padding:17px; }
+      .journey-grid { gap:35px; }
+      .contact-panel { align-items:flex-start; flex-direction:column; border-radius:22px; }
+      .footer-row { align-items:flex-start; flex-direction:column; }
+      .form-grid { grid-template-columns:1fr; }
+      .field.full,.form-actions { grid-column:auto; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="CareerSpace home"><span class="brand-mark">C</span> careerspace<span style="color:var(--acid)">.</span></a>
+      <div class="nav-links">
+        <a href="#work">Work</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="button small" id="editOpen" type="button">Edit portfolio <span aria-hidden="true">↗</span></button>
+        <button class="button small" id="previewButton" type="button" aria-pressed="false">Preview</button>
+        <button class="button small" id="settingsOpen" type="button">Display</button>
+        <button class="button primary small" id="shareButton" type="button">Share profile <span aria-hidden="true">↗</span></button>
+      </div>
+    </nav>
+  </header>
+  <div class="tailor-banner" id="tailorBanner" role="status"><span id="tailorSummary"></span><div class="tailor-breakdown" id="tailorMatchList"></div><button class="button small" id="clearTailor" type="button" style="margin-left:8px;color:#111;background:transparent">Show full profile</button></div>
+  <main>
+    <section class="hero shell" id="home">
+      <div class="hero-text">
+        <div class="eyebrow">Student portfolio <span style="color:#666">/</span> CareerSpace</div>
+        <div class="hero-identity"><span class="identity-name" id="nameText">Your Name</span><span aria-hidden="true">/</span><span class="identity-role" id="roleText">Aspiring software developer</span></div>
+        <h1>From complex<br />workflows to<br /><span class="serif">clear solutions.</span></h1>
+        <p class="hero-copy" id="bioText">Software engineer focused on building reliable backend systems, AI-assisted tools, and data-driven applications. MCA graduate from NIT Warangal (CGPA 8.50); at Zenoti, I built automation and reporting workflows for production teams.</p>
+        <div class="hero-meta">
+          <span class="meta-pill"><span class="live-dot"></span> MCA · NIT Warangal</span>
+          <span class="meta-pill"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="locationText">India</span></span>
+        </div>
+        <div class="hero-buttons">
+          <a class="button primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+          <span class="button" id="resumeButton" aria-disabled="true">Resume PDF omitted from this public repository</span>
+          <button class="button" id="tailorOpen" type="button">Tailor for a job <span aria-hidden="true">✳</span></button>
+          <button class="button" id="recruiterOpen" type="button">Recruiter snapshot <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="hero-note">A living snapshot of what I’m learning and building.</div>
+      </div>
+      <div class="scene" aria-label="Abstract animated 3D portfolio illustration">
+        <div class="scene-grid"></div><div class="orbital"><span class="orbit-dot"></span></div>
+        <div class="portrait-card" aria-hidden="true">
+          <div class="avatar-halo"></div><div class="avatar-art"><div class="avatar-hair"></div><div class="avatar-head"></div><div class="avatar-body"></div></div>
+        </div>
+        <div class="float-card project"><b>Engineering focus</b><strong>AI · Backend · Automation</strong><span>Built for real workflows</span></div>
+        <div class="float-card availability"><strong><span class="live-dot"></span>Software engineer</strong><span>Systems · Data · Applied AI</span></div>
+        <div class="scene-caption">Curiosity in motion · 01 / 04</div>
+      </div>
+    </section>
 
+    <section class="section" id="work">
+      <div class="shell">
+        <div class="section-head"><div><div class="section-kicker">01 / Selected work</div><h2>Ideas, made real.</h2></div><p class="section-intro">Selected products and applied ML projects, with source links so you can explore the implementation.</p></div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div><div class="project-art one"><span class="project-number">PROJECT / 001</span><div class="browser-card"><div class="browser-top"><i></i><i></i><i></i></div><div class="browser-content"><div class="mini-title"></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-pills"><i></i><i></i><i></i></div></div></div></div>
+              <div class="project-info"><div><h3 id="project1Title">TimeUP — Website Time Tracker</h3><p id="project1Desc">A privacy-focused Manifest V3 Chrome extension for tracking active website time, analyzing usage, and setting per-site limits.</p></div><a class="project-arrow" id="project1Link" href="https://github.com/SHIVANISANKADIYA/TimeUP_Extension" target="_blank" rel="noopener" aria-label="View TimeUP on GitHub">↗</a></div></div>
+            <details class="case-story"><summary>Read project story</summary><div class="story-grid"><div><b>Role</b><span id="p1RoleText">Architect and developer</span></div><div><b>Problem</b><span id="p1ProblemText">Help people understand and manage time spent on websites without sending their browsing data to a server.</span></div><div><b>Approach</b><span id="p1ApproachText">Manifest V3 service worker, active-tab tracking, idle and media detection, analytics, per-site limits, and JSON import/export.</span></div><div><b>Outcome</b><span id="p1OutcomeText">Resume reports near-zero CPU use, 80% fewer storage writes, and state handling for 1,000+ sessions.</span></div><div><b>Demo</b><a id="p1DemoLink" hidden target="_blank" rel="noopener">Open live demo ↗</a><span id="p1DemoNone">No live demo link added</span></div></div></details>
+            <div class="tags" id="project1Tags"><span class="tag">JavaScript</span><span class="tag">Chrome APIs</span><span class="tag">Chart.js</span><span class="tag">Manifest V3</span></div>
+          </article>
+          <article class="project-card">
+            <div><div class="project-art two"><span class="project-number">PROJECT / 002</span><div class="browser-card"><div class="browser-top"><i></i><i></i><i></i></div><div class="browser-content"><div class="mini-title"></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-pills"><i></i><i></i><i></i></div></div></div></div>
+              <div class="project-info"><div><h3 id="project2Title">Political Entity Detection</h3><p id="project2Desc">A multilingual BERT-based system that identifies political leaders, parties, and schemes in English, Hindi, Tamil, and Telugu.</p></div><a class="project-arrow" id="project2Link" href="https://github.com/SHIVANISANKADIYA/Political_detection" target="_blank" rel="noopener" aria-label="View Political Entity Detection on GitHub">↗</a></div></div>
+            <details class="case-story"><summary>Read project story</summary><div class="story-grid"><div><b>Role</b><span id="p2RoleText">Project developer</span></div><div><b>Problem</b><span id="p2ProblemText">Identify political people, parties, and public schemes in news or mixed-language text.</span></div><div><b>Approach</b><span id="p2ApproachText">A BERT token-classification model with three entity types and Wikipedia/Wikidata descriptions.</span></div><div><b>Outcome</b><span id="p2OutcomeText">Streamlit demo and evaluation script; supports English, Hindi, Tamil, and Telugu.</span></div><div><b>Demo</b><a id="p2DemoLink" hidden target="_blank" rel="noopener">Open live demo ↗</a><span id="p2DemoNone">No live demo link added</span></div></div></details>
+            <div class="tags" id="project2Tags"><span class="tag">Python</span><span class="tag">BERT</span><span class="tag">Transformers</span><span class="tag">Streamlit</span></div>
+          </article>
+          <article class="project-card">
+            <div><div class="project-art one"><span class="project-number">PROJECT / 003</span><div class="browser-card"><div class="browser-top"><i></i><i></i><i></i></div><div class="browser-content"><div class="mini-title"></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-pills"><i></i><i></i><i></i></div></div></div></div>
+              <div class="project-info"><div><h3 id="project3Title">Bitcoin Price Prediction</h3><p id="project3Desc">A time-series machine learning project combining historical prices and Wikipedia activity, with backtesting for model evaluation.</p></div><a class="project-arrow" href="https://github.com/SHIVANISANKADIYA/Bitcoin" target="_blank" rel="noopener" aria-label="View Bitcoin Price Prediction on GitHub">↗</a></div></div>
+            <details class="case-story"><summary>Read project story</summary><div class="story-grid"><div><b>Role</b><span id="p3RoleText">Machine learning project contributor</span></div><div><b>Problem</b><span id="p3ProblemText">Explore whether past Bitcoin prices and Wikipedia edit activity help predict next-day price direction.</span></div><div><b>Approach</b><span id="p3ApproachText">Clean and merge historical and activity data, compare Random Forest and XGBoost, then backtest predictions.</span></div><div><b>Tools</b><span id="p3ToolsText">Python, pandas, scikit-learn, XGBoost, yfinance, and Jupyter.</span></div><div><b>Outcome</b><span id="p3OutcomeText">Notebook workflow for model comparison and backtesting; the repository describes this as an experiment, not a production forecast.</span></div><div><b>Code</b><span>Source and notebooks are available in the linked repository.</span></div><div><b>Demo</b><a id="p3DemoLink" hidden target="_blank" rel="noopener">Open live demo ↗</a><span id="p3DemoNone">No live demo link added</span></div></div></details>
+            <div class="tags" id="project3Tags"><span class="tag">Python</span><span class="tag">Random Forest</span><span class="tag">XGBoost</span><span class="tag">Pandas</span></div>
+          </article>
+        </div>
+        <p style="color:#777a85;font-size:11px;margin:17px 2px 0">Project summaries are based on the resume and public GitHub repositories. Open each project to review its source.</p>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="shell">
+        <div class="section-head"><div><div class="section-kicker">02 / Capabilities</div><h2>Skills with intention.</h2></div><p class="section-intro">Grouped from my engineering, AI, data, and cloud experience.</p></div>
+        <p class="skill-help">Select a skill to cycle its progress. Use ↗ to open evidence from a project or resume.</p>
+        <div class="skills-layout">
+          <article class="skill-card primary-skill"><div class="skill-head"><h3>Primary</h3><span class="skill-index">01 — CORE</span></div><div class="skill-chips" id="primarySkills"><span class="skill-chip">Python</span><span class="skill-chip">C++</span><span class="skill-chip">JavaScript</span><span class="skill-chip">FastAPI</span><span class="skill-chip">REST APIs</span><span class="skill-chip">LLM integration</span></div></article>
+          <article class="skill-card"><div class="skill-head"><h3>Secondary</h3><span class="skill-index">02 — APPLIED</span></div><div class="skill-chips" id="secondarySkills"><span class="skill-chip">SQL</span><span class="skill-chip">Pytest</span><span class="skill-chip">GitHub Actions</span><span class="skill-chip">AWS Athena</span><span class="skill-chip">boto3</span><span class="skill-chip">Redis</span></div></article>
+          <article class="skill-card"><div class="skill-head"><h3>Good to Have</h3><span class="skill-index">03 — ALSO USED</span></div><div class="skill-chips" id="extraSkills"><span class="skill-chip">Machine learning</span><span class="skill-chip">BERT</span><span class="skill-chip">Scikit-learn</span><span class="skill-chip">XGBoost</span><span class="skill-chip">PostgreSQL</span><span class="skill-chip">Tailwind CSS</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="journey">
+      <div class="shell">
+        <div class="section-head"><div><div class="section-kicker">03 / The journey</div><h2>Always becoming.</h2></div><p class="section-intro">From postgraduate study at NIT Warangal to building production tools during my software engineering internship.</p></div>
+        <div class="journey-grid">
+          <div><div class="skill-head"><h3>Education</h3><span class="skill-index">NIT WARANGAL</span></div><div class="timeline"><article class="timeline-item"><span class="timeline-date" id="educationDates">2023 — 2026</span><h3 id="educationTitle">Master of Computer Applications</h3><p id="educationSchool">National Institute of Technology, Warangal · CGPA 8.50</p></article></div></div>
+          <div><div class="skill-head"><h3>Experience & achievements</h3><span class="skill-index">IN PRACTICE</span></div><div class="timeline"><article class="timeline-item"><span class="timeline-date" id="experienceDates">January — September 2026</span><h3 id="experienceTitle">Software Engineer Intern · Zenoti</h3><p id="experienceSummary">Built Python and Playwright auditing tools with LLMs, reducing manual configuration review effort by 60%+. Developed controlled remediation workflows and analyzed 500+ customer records using AWS Athena and boto3.</p></article><article class="timeline-item"><span class="timeline-date">Selected work · Zenoti</span><h3>ROI HyperConnect & Zero-Gap Configuration</h3><p>Created an async FastAPI report service for PPTX, PDF, and DOCX, with multi-provider LLM support and grounded PowerPoint edits. Built secure configuration remediation with dry-run validation, single-writer locking, and JSON audit trails.</p></article><article class="timeline-item"><span class="timeline-date">Achievements</span><h3 id="certificateTitle">1,500+ coding problems solved</h3><p id="certificateSummary">LeetCode, GeeksforGeeks, and more · Participant, Version 24 MCA Technical Fest, NIT Trichy.</p></article></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="credentials">
+      <div class="shell">
+        <div class="section-head"><div><div class="section-kicker">04 / Credentials</div><h2>Proof you can follow.</h2></div><button class="button small" id="credentialsEdit" type="button">Add credential link <span aria-hidden="true">↗</span></button></div>
+        <div class="empty-credentials" id="credentialsEmpty">No certificate links were listed in the resume. Add a certificate or badge URL through <b>Edit portfolio</b>; employers can open the source link to check it.</div>
+        <div class="credential-list" id="credentialList" hidden></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="shell"><div class="contact-panel"><div><div class="section-kicker">05 / Make a connection</div><h2>Have a good problem? Let’s build something useful.</h2><p>Reach me at <a id="emailText" href="mailto:student@example.com">student@example.com</a> · <a id="phoneText" href="tel:+910000000000">+91 00000 00000</a></p></div><a class="button primary" id="contactLink" href="mailto:student@example.com">Say hello <span aria-hidden="true">↗</span></a></div></div>
+    </section>
+  </main>
+  <footer><div class="shell footer-row"><span>© <span id="yearText"></span> <span class="profile-name">Shivani Sankadiya</span> · Built with CareerSpace</span><div class="socials"><a href="https://linkedin.com/in/shivani-sankadiya910" target="_blank" rel="noopener" aria-label="LinkedIn profile">LinkedIn ↗</a><a href="https://github.com/SHIVANISANKADIYA" target="_blank" rel="noopener" aria-label="GitHub profile">GitHub ↗</a><a id="footerEmail" href="mailto:student@example.com" aria-label="Email">Email ↗</a></div></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="editDialog" aria-labelledby="dialogTitle">
+    <form id="profileForm">
+      <div class="dialog-head"><h2 id="dialogTitle">Make it yours</h2><button class="icon-button" id="editClose" type="button" aria-label="Close editor">×</button></div>
+      <div class="form-grid">
+        <div class="field"><label for="nameInput">Name</label><input id="nameInput" name="name" maxlength="45" value="Your Name" /></div>
+        <div class="field"><label for="roleInput">Headline / role</label><input id="roleInput" name="role" maxlength="70" value="Aspiring software developer" /></div>
+        <div class="field"><label for="locationInput">Location / work preference</label><input id="locationInput" name="location" maxlength="60" value="India · Open to remote" /></div>
+        <div class="field full"><label for="targetRolesInput">Roles you’re targeting (comma separated)</label><input id="targetRolesInput" name="targetRoles" value="Backend Engineer, AI/ML Engineer, Software Engineer" /></div>
+        <div class="field"><label for="preferredLocationInput">Preferred location</label><input id="preferredLocationInput" name="preferredLocation" maxlength="80" value="India" /></div>
+        <div class="field"><label for="workModesInput">Preferred work modes</label><input id="workModesInput" name="workModes" maxlength="80" value="Add remote, hybrid, or on-site" /></div>
+        <div class="field"><label for="showEmailInput">Show email on portfolio</label><select id="showEmailInput" name="showEmail"><option value="yes">Visible</option><option value="no">Hidden</option></select></div>
+        <div class="field"><label for="showPhoneInput">Show phone on portfolio</label><select id="showPhoneInput" name="showPhone"><option value="yes">Visible</option><option value="no">Hidden</option></select></div>
+        <p class="field full" style="color:var(--muted);font-size:10px;margin:0">Visibility settings control the contact section. This public copy uses example contact details. Replace them in Edit portfolio before sharing.</p>
+        <div class="field"><label for="emailInput">Contact email</label><input id="emailInput" name="email" type="email" maxlength="100" value="hello@example.com" /></div>
+        <div class="field"><label for="phoneInput">Phone</label><input id="phoneInput" name="phone" type="tel" maxlength="24" value="+91 00000 00000" /></div>
+        <div class="field full"><label for="bioInput">Short introduction</label><textarea id="bioInput" name="bio" maxlength="260">I enjoy turning thoughtful ideas into useful digital experiences. This is where my projects, skills, and learning journey come together.</textarea></div>
+        <div class="field full"><label for="primaryInput">Primary skills (comma separated)</label><input id="primaryInput" name="primary" value="React, JavaScript, TypeScript, HTML & CSS, Git" /></div>
+        <div class="field full"><label for="secondaryInput">Secondary skills</label><input id="secondaryInput" name="secondary" value="Node.js, Express, PostgreSQL, REST APIs, Figma" /></div>
+        <div class="field full"><label for="extraInput">Good to Have skills</label><input id="extraInput" name="extra" value="Python, Docker, Cloud basics, AI tools" /></div>
+        <div class="field"><label for="p1TitleInput">Project 1 name</label><input id="p1TitleInput" name="p1Title" value="CampusConnect" /></div>
+        <div class="field"><label for="p2TitleInput">Project 2 name</label><input id="p2TitleInput" name="p2Title" value="Algo in Motion" /></div>
+        <div class="field full"><label for="p1DescInput">Project 1 summary</label><textarea id="p1DescInput" name="p1Desc">A student community concept for finding peers, events, and learning groups around campus.</textarea></div>
+        <div class="field full"><label for="p1TagsInput">Project 1 tools / tags (comma separated)</label><input id="p1TagsInput" name="p1Tags" value="React, TypeScript, Product design" /></div>
+        <div class="field full"><label for="p1RoleInput">Project 1 — your role</label><input id="p1RoleInput" name="p1Role" value="Architect and developer" /></div>
+        <div class="field full"><label for="p1ProblemInput">Project 1 — problem</label><textarea id="p1ProblemInput" name="p1Problem">Help people understand and manage time spent on websites without sending their browsing data to a server.</textarea></div>
+        <div class="field full"><label for="p1ApproachInput">Project 1 — key decisions / approach</label><textarea id="p1ApproachInput" name="p1Approach">Manifest V3 service worker, active-tab tracking, idle and media detection, analytics, per-site limits, and JSON import/export.</textarea></div>
+        <div class="field full"><label for="p1OutcomeInput">Project 1 — outcome</label><textarea id="p1OutcomeInput" name="p1Outcome">Resume reports near-zero CPU use, 80% fewer storage writes, and state handling for 1,000+ sessions.</textarea></div>
+        <div class="field full"><label for="p1DemoInput">Project 1 — live demo URL (optional)</label><input id="p1DemoInput" name="p1Demo" type="url" placeholder="https://…" /></div>
+        <div class="field full"><label for="p2DescInput">Project 2 summary</label><textarea id="p2DescInput" name="p2Desc">An interactive learning concept that makes sorting algorithms easier to follow step by step.</textarea></div>
+        <div class="field full"><label for="p2TagsInput">Project 2 tools / tags (comma separated)</label><input id="p2TagsInput" name="p2Tags" value="JavaScript, Algorithms, Visualization" /></div>
+        <div class="field full"><label for="p2RoleInput">Project 2 — your role</label><input id="p2RoleInput" name="p2Role" value="Project developer" /></div>
+        <div class="field full"><label for="p2ProblemInput">Project 2 — problem</label><textarea id="p2ProblemInput" name="p2Problem">Identify political people, parties, and public schemes in news or mixed-language text.</textarea></div>
+        <div class="field full"><label for="p2ApproachInput">Project 2 — key decisions / approach</label><textarea id="p2ApproachInput" name="p2Approach">A BERT token-classification model with three entity types and Wikipedia/Wikidata descriptions.</textarea></div>
+        <div class="field full"><label for="p2OutcomeInput">Project 2 — outcome</label><textarea id="p2OutcomeInput" name="p2Outcome">Streamlit demo and evaluation script; supports English, Hindi, Tamil, and Telugu.</textarea></div>
+        <div class="field full"><label for="p2DemoInput">Project 2 — live demo URL (optional)</label><input id="p2DemoInput" name="p2Demo" type="url" placeholder="https://…" /></div>
+        <div class="field"><label for="p3TitleInput">Project 3 name</label><input id="p3TitleInput" name="p3Title" value="Bitcoin Price Prediction" /></div>
+        <div class="field full"><label for="p3DescInput">Project 3 summary</label><textarea id="p3DescInput" name="p3Desc">A time-series machine learning project combining historical prices and Wikipedia activity.</textarea></div>
+        <div class="field full"><label for="p3TagsInput">Project 3 tools / tags</label><input id="p3TagsInput" name="p3Tags" value="Python, Random Forest, XGBoost, Pandas" /></div>
+        <div class="field full"><label for="p3RoleInput">Project 3 — your role</label><input id="p3RoleInput" name="p3Role" value="Machine learning project contributor" /></div>
+        <div class="field full"><label for="p3ProblemInput">Project 3 — problem</label><textarea id="p3ProblemInput" name="p3Problem">Explore whether past Bitcoin prices and Wikipedia edit activity help predict next-day price direction.</textarea></div>
+        <div class="field full"><label for="p3ApproachInput">Project 3 — key decisions / approach</label><textarea id="p3ApproachInput" name="p3Approach">Clean and merge historical and activity data, compare Random Forest and XGBoost, then backtest predictions.</textarea></div>
+        <div class="field full"><label for="p3ToolsInput">Project 3 — tools</label><textarea id="p3ToolsInput" name="p3Tools">Python, pandas, scikit-learn, XGBoost, yfinance, and Jupyter.</textarea></div>
+        <div class="field full"><label for="p3OutcomeInput">Project 3 — outcome</label><textarea id="p3OutcomeInput" name="p3Outcome">Notebook workflow for model comparison and backtesting; the repository describes this as an experiment, not a production forecast.</textarea></div>
+        <div class="field full"><label for="p3DemoInput">Project 3 — live demo URL (optional)</label><input id="p3DemoInput" name="p3Demo" type="url" placeholder="https://…" /></div>
+        <div class="field"><label for="educationTitleInput">Degree / program</label><input id="educationTitleInput" name="educationTitle" value="Your degree / program" /></div>
+        <div class="field"><label for="educationDatesInput">Education dates</label><input id="educationDatesInput" name="educationDates" value="Add your dates" /></div>
+        <div class="field full"><label for="educationSchoolInput">College, university, and focus</label><input id="educationSchoolInput" name="educationSchool" value="Your college or university · Add your focus area" /></div>
+        <div class="field"><label for="experienceTitleInput">Experience / contribution</label><input id="experienceTitleInput" name="experienceTitle" value="Experience, internship, or contribution" /></div>
+        <div class="field"><label for="experienceDatesInput">Experience dates</label><input id="experienceDatesInput" name="experienceDates" value="Add dates" /></div>
+        <div class="field full"><label for="experienceSummaryInput">What you did / impact</label><textarea id="experienceSummaryInput" name="experienceSummary">Describe your role and the difference your work made.</textarea></div>
+        <div class="field"><label for="certificateTitleInput">Certificate / achievement</label><input id="certificateTitleInput" name="certificateTitle" value="Add a certificate or achievement" /></div>
+        <div class="field full"><label for="certificateSummaryInput">Details</label><textarea id="certificateSummaryInput" name="certificateSummary">Include relevant certifications, awards, hackathons, or leadership.</textarea></div>
+        <div class="field full"><label for="credentialsInput">Credential links (one per line: Title | Issuer | HTTPS URL)</label><textarea id="credentialsInput" name="credentials" placeholder="Python Certificate | Issuer | https://example.com/verify"></textarea></div>
+        <div class="form-actions"><button class="button" id="editCancel" type="button">Cancel</button><button class="button primary" type="submit">Save changes</button></div>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="tailorDialog" aria-labelledby="tailorTitle">
+    <form id="tailorForm">
+      <div class="dialog-head"><h2 id="tailorTitle">Tailor portfolio highlights</h2><button class="icon-button" id="tailorClose" type="button" aria-label="Close job tailoring">×</button></div>
+      <div class="form-grid">
+        <div class="field full"><label for="jobRoleInput">Target role</label><input id="jobRoleInput" name="jobRole" placeholder="e.g. Backend Engineer, AI Engineer" /></div>
+        <div class="field full"><label for="jobDescriptionInput">Paste the job description</label><textarea id="jobDescriptionInput" name="jobDescription" placeholder="Add role requirements, skills, and responsibilities…" required></textarea></div>
+        <p class="field full" style="color:var(--muted);font-size:11px;margin:0">This local keyword comparison highlights relevant skills and projects. It does not change or remove your full portfolio and is not a recruiter score.</p>
+        <div class="form-actions"><button class="button" id="tailorCancel" type="button">Cancel</button><button class="button primary" type="submit">Show highlights</button></div>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="recruiterDialog" aria-labelledby="recruiterTitle">
+    <div class="dialog-head"><h2 id="recruiterTitle">Recruiter snapshot</h2><button class="icon-button" id="recruiterClose" type="button" aria-label="Close recruiter snapshot">×</button></div>
+    <div class="recruiter-snapshot" id="recruiterContent"></div>
+    <div class="snapshot-actions"><button class="button" id="copySnapshot" type="button">Copy summary</button><button class="button primary" id="downloadSnapshot" type="button">Download summary</button></div>
+  </dialog>
+  <dialog id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="dialog-head"><h2 id="settingsTitle">Display & sharing tools</h2><button class="icon-button" id="settingsClose" type="button" aria-label="Close display settings">×</button></div>
+    <div class="settings-grid">
+      <div class="settings-control"><label for="themeSelect">Visual theme</label><select id="themeSelect"><option value="cinematic">Cinematic dark</option><option value="clean">Recruiter-friendly light</option></select><p>Choose the presentation that fits the opportunity.</p></div>
+      <div class="settings-control"><label for="threeDCheck">3D illustration</label><select id="threeDCheck"><option value="on">Show 3D scene</option><option value="off">Use flat illustration</option></select><p>Turn off perspective and orbit effects.</p></div>
+      <div class="settings-control"><label for="motionCheck">Motion</label><select id="motionCheck"><option value="on">Allow motion</option><option value="off">Reduce motion</option></select><p>Also respects your device’s reduced-motion preference.</p></div>
+      <div class="settings-control"><label for="contrastCheck">Contrast</label><select id="contrastCheck"><option value="standard">Standard</option><option value="high">High contrast</option></select><p>Increase border and text contrast.</p></div>
+      <div class="settings-actions"><button class="button primary" id="qrButton" type="button">Generate portfolio QR</button><a class="button" id="qrOpen" href="#" target="_blank" rel="noopener" hidden>Open QR image ↗</a></div>
+      <div class="field full" style="color:var(--muted);font-size:10px">QR generation sends the hosted page URL to QR Server only after you select Generate. Publish the page first; a local file link cannot be scanned by employers.</div>
+      <img class="qr-preview" id="qrImage" alt="QR code for the public portfolio link" hidden />
+    </div>
+  </dialog>
+  <div class="preview-pill" id="previewPill">Preview mode · local only</div>
+  <script>
+    const defaults = {
+      name: 'Shivani Sankadiya', role: 'Software Engineer · Backend, AI/ML & Automation', location: 'India', targetRoles: 'Backend Engineer, AI/ML Engineer, Software Engineer', preferredLocation: 'India', workModes: 'Add remote, hybrid, or on-site preference', showEmail: 'yes', showPhone: 'yes', email: 'student@example.com', phone: '+91 00000 00000',
+      bio: 'Software engineer focused on building reliable backend systems, AI-assisted tools, and data-driven applications. MCA graduate from NIT Warangal (CGPA 8.50); at Zenoti, I built automation and reporting workflows for production teams.',
+      primary: 'Python, C++, Java, JavaScript, SQL, Data Structures & Algorithms, OOP, DBMS, Multithreading, Async Programming, FastAPI, REST APIs, LLM Integration, Prompt Engineering',
+      secondary: 'SQLAlchemy, JWT, bcrypt, Redis, Pytest, GitHub Actions, CI/CD, AWS, AWS Athena, boto3, AWS Wrangler, Pandas, Excel, PostgreSQL, MySQL, SQLite, HTML, CSS, Tailwind CSS, Chart.js, Data Validation, Data Processing, Data Extraction, API Integration, Automation Testing',
+      extra: 'Machine Learning, BERT, Scikit-learn, Random Forest, XGBoost, Claude, OpenAI, Gemini, Azure Key Vault, Jira, Salesforce, Microsoft Graph, SharePoint, Power Automate, Git, GitHub, VS Code, Postman',
+      p1Title: 'TimeUP — Website Time Tracker', p1Desc: 'A privacy-focused Manifest V3 Chrome extension for tracking active website time, analyzing usage, and setting per-site limits. Includes idle and media detection, analytics, alerts, and JSON import/export.', p1Tags: 'JavaScript, Chrome APIs, Chart.js, Manifest V3',
+      p1Role: 'Architect and developer', p1Problem: 'Help people understand and manage time spent on websites without sending their browsing data to a server.', p1Approach: 'Manifest V3 service worker, active-tab tracking, idle and media detection, analytics, per-site limits, and JSON import/export.', p1Outcome: 'Resume reports near-zero CPU use, 80% fewer storage writes, and state handling for 1,000+ sessions.',
+      p1Demo: '',
+      p2Title: 'Political Entity Detection', p2Desc: 'A multilingual BERT-based system that identifies political leaders, parties, and schemes in English, Hindi, Tamil, and Telugu, with descriptions from Wikipedia/Wikidata.', p2Tags: 'Python, BERT, Transformers, Streamlit',
+      p2Role: 'Project developer', p2Problem: 'Identify political people, parties, and public schemes in news or mixed-language text.', p2Approach: 'A BERT token-classification model with three entity types and Wikipedia/Wikidata descriptions.', p2Outcome: 'Streamlit demo and evaluation script; supports English, Hindi, Tamil, and Telugu.', p2Demo: '', credentials: '',
+      p3Title: 'Bitcoin Price Prediction', p3Desc: 'A time-series machine learning project combining historical prices and Wikipedia activity, with backtesting for model evaluation.', p3Tags: 'Python, Random Forest, XGBoost, Pandas', p3Role: 'Machine learning project contributor', p3Problem: 'Explore whether past Bitcoin prices and Wikipedia edit activity help predict next-day price direction.', p3Approach: 'Clean and merge historical and activity data, compare Random Forest and XGBoost, then backtest predictions.', p3Tools: 'Python, pandas, scikit-learn, XGBoost, yfinance, and Jupyter.', p3Outcome: 'Notebook workflow for model comparison and backtesting; the repository describes this as an experiment, not a production forecast.', p3Demo: '',
+      educationTitle: 'Master of Computer Applications (MCA)', educationDates: '2023 — 2026', educationSchool: 'National Institute of Technology, Warangal · CGPA 8.50',
+      experienceTitle: 'Software Engineer Intern · Zenoti', experienceDates: 'January — September 2026', experienceSummary: 'Built Python and Playwright auditing tools with LLMs, reducing manual configuration review effort by 60%+. Developed controlled remediation workflows and analyzed 500+ customer records using AWS Athena and boto3. Maintained a 146-test Pytest suite and CI/CD pipeline; improved reliability through subprocess isolation.',
+      certificateTitle: '1,500+ coding problems solved', certificateSummary: 'LeetCode, GeeksforGeeks, and more · Participant, Version 24 MCA Technical Fest, NIT Trichy.',
+    };
+    const fieldNames = Object.keys(defaults);
+    const dialog = document.getElementById('editDialog');
+    const form = document.getElementById('profileForm');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    const saved = (() => { try { return JSON.parse(localStorage.getItem('careerspace-profile-v3') || '{}'); } catch { return {}; } })();
+    const profile = { ...defaults, ...saved };
+    const evidenceLinks = {
+      'javascript': ['https://github.com/SHIVANISANKADIYA/TimeUP_Extension', 'TimeUP source'],
+      'chrome apis': ['https://github.com/SHIVANISANKADIYA/TimeUP_Extension', 'TimeUP source'],
+      'manifest v3': ['https://github.com/SHIVANISANKADIYA/TimeUP_Extension', 'TimeUP source'],
+      'chart.js': ['https://github.com/SHIVANISANKADIYA/TimeUP_Extension', 'TimeUP source'],
+      'python': ['https://github.com/SHIVANISANKADIYA/Political_detection', 'Political Entity Detection source'],
+      'bert': ['https://github.com/SHIVANISANKADIYA/Political_detection', 'Political Entity Detection source'],
+      'transformers': ['https://github.com/SHIVANISANKADIYA/Political_detection', 'Political Entity Detection source'],
+      'streamlit': ['https://github.com/SHIVANISANKADIYA/Political_detection', 'Political Entity Detection source'],
+      'xgboost': ['https://github.com/SHIVANISANKADIYA/Bitcoin', 'Bitcoin project source'],
+      'random forest': ['https://github.com/SHIVANISANKADIYA/Bitcoin', 'Bitcoin project source'],
+      'scikit-learn': ['https://github.com/SHIVANISANKADIYA/Bitcoin', 'Bitcoin project source'],
+    };
+    const skillProgress = (() => { try { return JSON.parse(localStorage.getItem('careerspace-skill-progress') || '{}'); } catch { return {}; } })();
+    function notify(message) {
+      toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+    function renderChips(elementId, items) {
+      const el = document.getElementById(elementId);
+      el.replaceChildren(...items.split(',').map(item => item.trim()).filter(Boolean).map(item => {
+        const wrap = document.createElement('span'); wrap.className = 'skill-wrap';
+        const status = skillProgress[item] || '';
+        const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'skill-chip'; chip.textContent = item;
+        chip.dataset.skill = item; chip.dataset.status = status; chip.dataset.statusLabel = status ? `· ${status}` : '';
+        chip.setAttribute('aria-label', `${item}; progress ${status || 'not set'}. Activate to change progress.`);
+        chip.title = 'Select to cycle: Learning → Practiced → Project-tested'; wrap.append(chip);
+        const proof = evidenceLinks[item.toLowerCase()];
+        if (proof) { const link = document.createElement('a'); link.className = 'evidence-link'; link.href = proof[0]; link.target = '_blank'; link.rel = 'noopener'; link.title = `Evidence: ${proof[1]}`; link.setAttribute('aria-label', `Open evidence for ${item}: ${proof[1]}`); link.textContent = '↗'; wrap.append(link); }
+        return wrap;
+      }));
+    }
+    function renderTags(elementId, items) {
+      const el = document.getElementById(elementId);
+      el.replaceChildren(...items.split(',').map(item => item.trim()).filter(Boolean).map(item => {
+        const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = item; return tag;
+      }));
+    }
+    function renderCredentials(raw) {
+      const rows = (raw || '').split('\n').map(row => row.trim()).filter(Boolean);
+      const list = document.getElementById('credentialList'); const empty = document.getElementById('credentialsEmpty');
+      list.replaceChildren();
+      for (const row of rows) {
+        const [titleText = '', issuerText = '', urlText = ''] = row.split('|').map(part => part.trim());
+        if (!titleText) continue;
+        const card = document.createElement('article'); card.className = 'credential-card';
+        const title = document.createElement('strong'); title.textContent = titleText; card.append(title);
+        const issuer = document.createElement('span'); issuer.textContent = issuerText || 'Credential'; card.append(issuer);
+        let safeUrl = ''; try { const parsed = new URL(urlText); if (parsed.protocol === 'https:') safeUrl = parsed.href; } catch {}
+        if (safeUrl) { const link = document.createElement('a'); link.href = safeUrl; link.target = '_blank'; link.rel = 'noopener'; link.textContent = 'Open credential source ↗'; card.append(link); }
+        else { const note = document.createElement('span'); note.textContent = 'Add a valid HTTPS verification URL in Edit portfolio.'; card.append(note); }
+        list.append(card);
+      }
+      const hasCredentials = list.children.length > 0; list.hidden = !hasCredentials; empty.hidden = hasCredentials;
+    }
+    function renderDemo(key, linkId, emptyId) {
+      const anchor = document.getElementById(linkId); const empty = document.getElementById(emptyId);
+      let safeUrl = ''; try { const parsed = new URL(profile[key] || ''); if (parsed.protocol === 'https:') safeUrl = parsed.href; } catch {}
+      anchor.href = safeUrl || '#'; anchor.hidden = !safeUrl; empty.hidden = !!safeUrl;
+    }
+    function applyProfile() {
+      document.querySelectorAll('.profile-name').forEach(el => el.textContent = profile.name || defaults.name);
+      document.getElementById('nameText').textContent = profile.name || defaults.name;
+      document.getElementById('roleText').textContent = profile.role || defaults.role;
+      document.getElementById('bioText').textContent = profile.bio || defaults.bio;
+      document.getElementById('locationText').textContent = profile.preferredLocation || profile.location || defaults.location;
+      document.getElementById('contactLink').href = `mailto:${profile.email || defaults.email}`;
+      document.getElementById('emailText').href = `mailto:${profile.email || defaults.email}`;
+      document.getElementById('emailText').textContent = profile.email || defaults.email;
+      document.getElementById('phoneText').href = `tel:${(profile.phone || defaults.phone).replace(/[^+\d]/g, '')}`;
+      document.getElementById('phoneText').textContent = profile.phone || defaults.phone;
+      document.getElementById('emailText').hidden = profile.showEmail === 'no';
+      document.getElementById('contactLink').hidden = profile.showEmail === 'no';
+      document.getElementById('phoneText').hidden = profile.showPhone === 'no';
+      const footerEmail = document.getElementById('footerEmail'); footerEmail.href = `mailto:${profile.email || defaults.email}`; footerEmail.hidden = profile.showEmail === 'no';
+      renderChips('primarySkills', profile.primary || '');
+      renderChips('secondarySkills', profile.secondary || '');
+      renderChips('extraSkills', profile.extra || '');
+      ['p1Title','p1Desc','p1Role','p1Problem','p1Approach','p1Outcome','p2Title','p2Desc','p2Role','p2Problem','p2Approach','p2Outcome','p3Title','p3Desc','p3Role','p3Problem','p3Approach','p3Tools','p3Outcome','educationTitle','educationDates','educationSchool','experienceTitle','experienceDates','experienceSummary','certificateTitle','certificateSummary'].forEach(key => {
+        const id = ({ p1Title:'project1Title', p1Desc:'project1Desc', p1Role:'p1RoleText', p1Problem:'p1ProblemText', p1Approach:'p1ApproachText', p1Outcome:'p1OutcomeText', p2Title:'project2Title', p2Desc:'project2Desc', p2Role:'p2RoleText', p2Problem:'p2ProblemText', p2Approach:'p2ApproachText', p2Outcome:'p2OutcomeText', p3Title:'project3Title', p3Desc:'project3Desc', p3Role:'p3RoleText', p3Problem:'p3ProblemText', p3Approach:'p3ApproachText', p3Tools:'p3ToolsText', p3Outcome:'p3OutcomeText' })[key] || key;
+        document.getElementById(id).textContent = profile[key] || defaults[key];
+      });
+      renderTags('project1Tags', profile.p1Tags || '');
+      renderTags('project2Tags', profile.p2Tags || '');
+      renderTags('project3Tags', profile.p3Tags || '');
+      renderDemo('p1Demo','p1DemoLink','p1DemoNone'); renderDemo('p2Demo','p2DemoLink','p2DemoNone');
+      renderDemo('p3Demo','p3DemoLink','p3DemoNone');
+      renderCredentials(profile.credentials || '');
+      document.title = `${profile.name || 'Student'} — CareerSpace Portfolio`;
+    }
+    function openEditor() {
+      fieldNames.forEach(key => { form.elements[key].value = profile[key] || ''; });
+      dialog.showModal();
+    }
+    const tailorDialog = document.getElementById('tailorDialog');
+    const settingsDialog = document.getElementById('settingsDialog');
+    const prefs = (() => { try { return JSON.parse(localStorage.getItem('careerspace-display') || '{}'); } catch { return {}; } })();
+    const themeSelect = document.getElementById('themeSelect');
+    const threeDCheck = document.getElementById('threeDCheck');
+    const motionCheck = document.getElementById('motionCheck');
+    const contrastCheck = document.getElementById('contrastCheck');
+    themeSelect.value = prefs.theme || 'cinematic'; threeDCheck.value = prefs.threeD || 'on';
+    motionCheck.value = prefs.motion || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
+    contrastCheck.value = prefs.contrast || 'standard';
+    function applyDisplaySettings() {
+      document.body.classList.toggle('theme-clean', themeSelect.value === 'clean');
+      document.body.classList.toggle('no-3d', threeDCheck.value === 'off');
+      document.body.classList.toggle('motion-off', motionCheck.value === 'off');
+      document.body.classList.toggle('high-contrast', contrastCheck.value === 'high');
+      localStorage.setItem('careerspace-display', JSON.stringify({ theme:themeSelect.value, threeD:threeDCheck.value, motion:motionCheck.value, contrast:contrastCheck.value }));
+    }
+    function clearTailoredView() {
+      document.body.classList.remove('tailored');
+      document.querySelectorAll('.match-highlight,.match-dim').forEach(node => node.classList.remove('match-highlight','match-dim'));
+      document.getElementById('tailorSummary').textContent = '';
+      document.getElementById('tailorMatchList').replaceChildren();
+    }
+    function buildRecruiterText() {
+      const roles = (profile.targetRoles || '').split(',').map(x => x.trim()).filter(Boolean);
+      const lines = [profile.name, profile.role, `Location: ${profile.preferredLocation || profile.location || 'Not specified'}`, `Work preferences: ${profile.workModes || 'Not specified'}`, `Target roles: ${roles.join(', ') || 'Not specified'}`, '', profile.bio, '', 'EXPERIENCE', `${profile.experienceTitle} · ${profile.experienceDates}`, profile.experienceSummary, '', 'FEATURED PROJECTS', `${profile.p1Title}: ${profile.p1Problem} Approach: ${profile.p1Approach} Outcome: ${profile.p1Outcome}`, `Source: https://github.com/SHIVANISANKADIYA/TimeUP_Extension`, `${profile.p2Title}: ${profile.p2Problem} Approach: ${profile.p2Approach} Outcome: ${profile.p2Outcome}`, `Source: https://github.com/SHIVANISANKADIYA/Political_detection`, `${profile.p3Title}: ${profile.p3Problem} Approach: ${profile.p3Approach} Outcome: ${profile.p3Outcome}`, `Source: https://github.com/SHIVANISANKADIYA/Bitcoin`, '', 'PRIMARY SKILLS', profile.primary, '', 'EDUCATION', `${profile.educationTitle} · ${profile.educationDates}`, profile.educationSchool, '', 'ACHIEVEMENTS', `${profile.certificateTitle} — ${profile.certificateSummary}`, '', 'PROFILES', 'GitHub: https://github.com/SHIVANISANKADIYA', 'LinkedIn: https://linkedin.com/in/shivani-sankadiya910'];
+      if (profile.showEmail !== 'no') lines.push(`Email: ${profile.email || defaults.email}`);
+      if (profile.showPhone !== 'no') lines.push(`Phone: ${profile.phone || defaults.phone}`);
+      return lines.join('\n');
+    }
+    function renderRecruiterSnapshot() {
+      const root = document.getElementById('recruiterContent'); root.replaceChildren();
+      const text = buildRecruiterText();
+      const intro = document.createElement('p'); intro.className = 'snapshot-intro'; intro.textContent = `${profile.name} · ${profile.role}`; root.append(intro);
+      const sections = [
+        ['Career preferences', `${profile.preferredLocation || profile.location} · ${profile.workModes || 'Work mode not specified'}\nTarget roles: ${profile.targetRoles || 'Not specified'}`],
+        ['Experience', `${profile.experienceTitle} · ${profile.experienceDates}\n${profile.experienceSummary}`],
+        ['Featured work', `${profile.p1Title} — ${profile.p1Outcome}\n${profile.p2Title} — ${profile.p2Outcome}\n${profile.p3Title} — ${profile.p3Outcome}`],
+        ['Primary skills', profile.primary],
+        ['Education & achievement', `${profile.educationTitle} · ${profile.educationSchool}\n${profile.certificateTitle} — ${profile.certificateSummary}`]
+      ];
+      for (const [heading, body] of sections) { const section = document.createElement('section'); section.className = 'snapshot-block'; const h = document.createElement('h3'); h.textContent = heading; const p = document.createElement('p'); p.textContent = body; section.append(h,p); root.append(section); }
+      const links = document.createElement('div'); links.className = 'snapshot-links';
+      [['GitHub','https://github.com/SHIVANISANKADIYA'],['LinkedIn','https://linkedin.com/in/shivani-sankadiya910']].forEach(([label,href]) => { const a=document.createElement('a'); a.href=href; a.textContent=`${label} ↗`; a.target='_blank'; a.rel='noopener'; links.append(a); });
+      if (profile.showEmail !== 'no') { const a=document.createElement('a'); a.href=`mailto:${profile.email || defaults.email}`; a.textContent='Email ↗'; links.append(a); }
+      if (profile.showPhone !== 'no') { const a=document.createElement('a'); a.href=`tel:${(profile.phone || defaults.phone).replace(/[^+\d]/g,'')}`; a.textContent='Call ↗'; links.append(a); }
+      root.append(links); document.getElementById('copySnapshot').dataset.summary = text;
+    }
+    document.getElementById('yearText').textContent = new Date().getFullYear();
+    document.getElementById('editOpen').addEventListener('click', openEditor);
+    document.getElementById('credentialsEdit').addEventListener('click', () => { openEditor(); setTimeout(() => form.elements.credentials.focus(), 0); });
+    document.getElementById('editClose').addEventListener('click', () => dialog.close());
+    document.getElementById('editCancel').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      fieldNames.forEach(key => profile[key] = form.elements[key].value.trim());
+      localStorage.setItem('careerspace-profile-v3', JSON.stringify(profile));
+      applyProfile(); dialog.close(); notify('Portfolio updated on this device.');
+    });
+    document.getElementById('previewButton').addEventListener('click', event => {
+      const enabled = document.body.classList.toggle('preview-mode');
+      event.currentTarget.setAttribute('aria-pressed', String(enabled)); event.currentTarget.textContent = enabled ? 'Exit preview' : 'Preview';
+      notify(enabled ? 'Preview mode hides editing controls on this device; it is not password-protected.' : 'Back to portfolio editing.');
+    });
+    document.getElementById('settingsOpen').addEventListener('click', () => settingsDialog.showModal());
+    document.getElementById('settingsClose').addEventListener('click', () => settingsDialog.close());
+    settingsDialog.addEventListener('click', event => { if (event.target === settingsDialog) settingsDialog.close(); });
+    [themeSelect,threeDCheck,motionCheck,contrastCheck].forEach(control => control.addEventListener('change', applyDisplaySettings));
+    applyDisplaySettings();
+    document.getElementById('tailorOpen').addEventListener('click', () => tailorDialog.showModal());
+    document.getElementById('tailorClose').addEventListener('click', () => tailorDialog.close());
+    document.getElementById('tailorCancel').addEventListener('click', () => tailorDialog.close());
+    tailorDialog.addEventListener('click', event => { if (event.target === tailorDialog) tailorDialog.close(); });
+    document.getElementById('tailorForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const role = document.getElementById('jobRoleInput').value.trim();
+      const description = `${role} ${document.getElementById('jobDescriptionInput').value}`.toLowerCase();
+      const skills = [...new Set([...profile.primary,...profile.secondary,...profile.extra].join(',').split(',').map(s => s.trim()).filter(Boolean))];
+      const aliases = { 'javascript':['javascript','js'], 'typescript':['typescript','ts'], 'rest apis':['rest api','restful'], 'machine learning':['machine learning','ml'], 'llm integration':['llm','large language model'], 'ci/cd':['ci/cd','continuous integration','continuous delivery'] };
+      const vocabulary = [...new Set([...skills, 'React','Node.js','Docker','Kubernetes','AWS','Azure','GCP','Java','Python','C++','JavaScript','TypeScript','SQL','FastAPI','REST APIs','Machine Learning','BERT','Redis','PostgreSQL','Pytest','CI/CD'])];
+      const containsTerm = term => (aliases[term.toLowerCase()] || [term.toLowerCase()]).some(alias => description.includes(alias));
+      const matched = skills.filter(containsTerm);
+      const missing = vocabulary.filter(term => containsTerm(term) && !skills.some(skill => skill.toLowerCase() === term.toLowerCase()));
+      document.querySelectorAll('.skill-wrap').forEach(wrap => {
+        const label = wrap.querySelector('.skill-chip')?.dataset.skill || '';
+        wrap.classList.toggle('match-highlight', matched.includes(label)); wrap.classList.toggle('match-dim', matched.length > 0 && !matched.includes(label));
+      });
+      document.querySelectorAll('.project-card').forEach(card => {
+        const relevant = matched.some(skill => card.textContent.toLowerCase().includes(skill.toLowerCase()));
+        card.classList.toggle('match-highlight', relevant); card.classList.toggle('match-dim', matched.length > 0 && !relevant);
+      });
+      const summary = matched.length ? `${matched.length} of ${skills.length} listed skills appear in the job text` : 'No listed skill keywords matched the job text';
+      document.getElementById('tailorSummary').textContent = `${role ? `${role} · ` : ''}${summary}. This is a keyword aid, not a hiring prediction; your full portfolio remains visible.`;
+      const breakdown = document.getElementById('tailorMatchList'); breakdown.replaceChildren();
+      [['Matched in your profile', matched], ['Mentioned but not listed in your profile', missing]].forEach(([label, terms]) => { if (!terms.length) return; const row=document.createElement('p'); const strong=document.createElement('strong'); strong.textContent=`${label}: `; row.append(strong,document.createTextNode(terms.slice(0,10).join(', ')+(terms.length>10?`, +${terms.length-10} more`:''))); breakdown.append(row); });
+      document.body.classList.add('tailored'); tailorDialog.close(); document.getElementById('skills').scrollIntoView({ behavior:motionCheck.value === 'off' ? 'auto' : 'smooth' });
+    });
+    document.getElementById('clearTailor').addEventListener('click', clearTailoredView);
+    const recruiterDialog = document.getElementById('recruiterDialog');
+    document.getElementById('recruiterOpen').addEventListener('click', () => { renderRecruiterSnapshot(); recruiterDialog.showModal(); });
+    document.getElementById('recruiterClose').addEventListener('click', () => recruiterDialog.close());
+    recruiterDialog.addEventListener('click', event => { if (event.target === recruiterDialog) recruiterDialog.close(); });
+    document.getElementById('copySnapshot').addEventListener('click', async event => { try { await navigator.clipboard.writeText(event.currentTarget.dataset.summary || buildRecruiterText()); notify('Recruiter summary copied.'); } catch { notify('Clipboard access is unavailable in this browser.'); } });
+    document.getElementById('downloadSnapshot').addEventListener('click', () => { const blob = new Blob([buildRecruiterText()], {type:'text/plain;charset=utf-8'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`${(profile.name || 'student').replace(/[^a-z0-9]+/gi,'-').toLowerCase()}-recruiter-summary.txt`; a.click(); URL.revokeObjectURL(url); });
+    document.getElementById('skills').addEventListener('click', event => {
+      const chip = event.target.closest('.skill-chip'); if (!chip) return;
+      if (document.body.classList.contains('tailored')) clearTailoredView();
+      const cycle = ['', 'Learning', 'Practiced', 'Project-tested'];
+      const current = chip.dataset.status || ''; const next = cycle[(cycle.indexOf(current) + 1) % cycle.length];
+      if (next) skillProgress[chip.dataset.skill] = next; else delete skillProgress[chip.dataset.skill];
+      localStorage.setItem('careerspace-skill-progress', JSON.stringify(skillProgress));
+      applyProfile();
+    });
+    document.getElementById('qrButton').addEventListener('click', () => {
+      if (!['http:','https:'].includes(location.protocol)) { notify('Publish the portfolio online before creating a shareable QR code.'); return; }
+      const imageUrl = `https://api.qrserver.com/v1/create-qr-code/?format=png&size=260x260&data=${encodeURIComponent(location.href)}`;
+      const image = document.getElementById('qrImage'); image.src = imageUrl; image.hidden = false;
+      const open = document.getElementById('qrOpen'); open.href = imageUrl; open.hidden = false;
+    });
+    document.getElementById('shareButton').addEventListener('click', async () => {
+      if (location.protocol === 'file:') { notify('This is a local preview. Host the page before sharing it with employers.'); return; }
+      try { await navigator.clipboard.writeText(location.href); notify('Portfolio link copied.'); }
+      catch { notify('Copy the portfolio URL from your browser address bar.'); }
+    });
+    applyProfile();
+  </script>
+</body>
+</html>
