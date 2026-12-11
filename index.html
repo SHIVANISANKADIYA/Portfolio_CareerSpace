@@ -162,6 +162,40 @@
     .certificate-copy p { margin:0 0 13px; color:var(--muted); font-size:12px; line-height:1.65; }
     .certificate-copy a { color:var(--acid); font-size:11px; font-weight:750; }
     .certificate-image { display:block; width:100%; max-height:320px; object-fit:contain; border-radius:12px; background:#fff; }
+    .job-intro-note { border:1px solid var(--line); border-radius:13px; padding:13px 16px; color:var(--muted); font-size:12px; line-height:1.6; margin:18px 0; background:var(--surface); }
+    .job-source-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:11px; }
+    .job-source-card { display:flex; flex-direction:column; gap:8px; min-height:132px; padding:16px; border:1px solid var(--line); border-radius:15px; background:var(--surface); }
+    .job-source-card strong { font-size:14px; }
+    .job-source-card p { color:var(--muted); font-size:11px; line-height:1.5; margin:0; flex:1; }
+    .job-source-card a { font-size:11px; color:var(--acid); font-weight:750; }
+    .job-toolbar { display:flex; align-items:end; justify-content:space-between; gap:16px; margin:30px 0 14px; }
+    .job-filters { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:9px; margin:14px 0 18px; }
+    .job-filters input,.job-filters select,.job-form-grid input,.job-form-grid select,.job-form-grid textarea { width:100%; border:1px solid var(--line); border-radius:10px; padding:10px 11px; background:#0b0d12; color:var(--text); font:inherit; font-size:12px; }
+    .job-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:20px 24px; }
+    .job-form-grid .field { display:flex; flex-direction:column; gap:6px; }
+    .job-form-grid .full { grid-column:1/-1; }
+    .job-form-grid label { color:#c0c2cc; font-size:11px; font-weight:700; }
+    .job-form-grid textarea { min-height:72px; resize:vertical; }
+    .job-form-help { grid-column:1/-1; margin:0; color:var(--muted); font-size:10px; line-height:1.5; }
+    .job-list { display:grid; gap:12px; }
+    .job-card { border:1px solid var(--line); border-radius:16px; background:var(--surface); padding:17px; }
+    .job-card-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+    .job-card h3 { margin:0; font-size:17px; }
+    .job-meta { color:var(--muted); font-size:11px; margin:5px 0 12px; }
+    .job-badges { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+    .job-badge { display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:4px 8px; color:var(--muted); font-size:10px; }
+    .job-score { min-width:78px; text-align:center; border:1px solid var(--acid); color:var(--acid); border-radius:12px; padding:8px; font-size:17px; font-weight:800; }
+    .job-score small { display:block; font-size:9px; font-weight:600; }
+    .job-match { border-top:1px solid var(--line); margin-top:13px; padding-top:12px; }
+    .job-match-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+    .job-match-cell { border:1px solid var(--line); border-radius:10px; padding:8px; color:var(--muted); font-size:10px; }
+    .job-match-cell strong { display:block; color:var(--text); font-size:13px; margin-bottom:2px; }
+    .job-match-details { color:var(--muted); font-size:11px; line-height:1.6; margin:10px 0 0; }
+    .job-card-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:13px; }
+    .job-card-actions select { border:1px solid var(--line); border-radius:9px; padding:8px; background:#0b0d12; color:var(--text); font-size:11px; }
+    .job-empty { border:1px dashed var(--line); border-radius:14px; padding:24px; color:var(--muted); text-align:center; font-size:12px; }
+    @media (max-width:900px) { .job-filters { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (max-width:620px) { .job-toolbar { align-items:flex-start; flex-direction:column; } .job-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } .job-form-grid { grid-template-columns:1fr; padding:16px; } .job-form-grid .full,.job-form-help { grid-column:auto; } .job-match-grid { grid-template-columns:1fr 1fr 1fr; } }
     .tailor-banner { display:none; position:sticky; top:76px; z-index:15; padding:10px 18px; background:var(--acid); color:#10120a; font-size:12px; text-align:center; font-weight:700; }
     body.tailored .tailor-banner { display:flex; flex-direction:column; align-items:center; gap:6px; }
     .match-highlight { outline:2px solid var(--acid) !important; outline-offset:3px; box-shadow:0 0 25px rgba(217,250,113,.18); }
@@ -253,6 +287,11 @@
       .section { padding:66px 0; }
       .section-head { align-items:flex-start; flex-direction:column; gap:13px; }
       .projects-grid,.journey-grid { grid-template-columns:1fr; }
+      .job-filters { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .job-match-grid { grid-template-columns:1fr; }
+      .job-toolbar { align-items:flex-start; flex-direction:column; }
+      .job-form-grid { grid-template-columns:1fr; }
+      .job-form-grid .full { grid-column:auto; }
       .credential-list { grid-template-columns:1fr; }
       .certificate-spotlight { grid-template-columns:1fr; gap:18px; padding:16px; }
       .story-grid,.settings-grid { grid-template-columns:1fr; }
@@ -274,7 +313,7 @@
     <nav class="nav shell" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="CareerSpace home"><span class="brand-mark">C</span> careerspace<span style="color:var(--acid)">.</span></a>
       <div class="nav-links">
-        <a href="#work">Work</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+        <a href="#work">Work</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#jobs">Jobs</a><a href="#contact">Contact</a>
       </div>
       <div class="nav-actions">
         <button class="button small" id="editOpen" type="button">Edit portfolio <span aria-hidden="true">↗</span></button>
@@ -298,7 +337,7 @@
         </div>
         <div class="hero-buttons">
           <a class="button primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
-          <span class="button" id="resumeButton" aria-disabled="true">Resume PDF is not included in this public portfolio</span>
+          <span class="button" id="resumeButton" aria-label="Resume PDF is not included in this public site">Resume available on request</span>
           <button class="button" id="tailorOpen" type="button">Tailor for a job <span aria-hidden="true">✳</span></button>
           <button class="button" id="recruiterOpen" type="button">Recruiter snapshot <span aria-hidden="true">↗</span></button>
         </div>
@@ -377,6 +416,24 @@
       </div>
     </section>
 
+    <section class="section" id="jobs">
+      <div class="shell">
+        <div class="section-head"><div><div class="section-kicker">05 / CareerSpace job hub</div><h2>Find your next role.</h2></div><p class="section-intro">Browse roles on trusted job boards, save links here, and see how each one aligns with your profile.</p></div>
+        <div class="job-intro-note">Job-board accounts stay with each provider. CareerSpace does not ask for site passwords, email access, or phone access. This version saves jobs in this browser; provider feeds require approved integrations.</div>
+        <div class="job-source-grid" id="jobSources"></div>
+        <div class="job-toolbar"><div><h3 style="margin:0">Your job feed</h3><p class="section-intro" id="jobCount" style="margin:4px 0 0">Saved jobs stay on this device.</p></div><button class="button primary" id="addJobOpen" type="button">＋ Save a job URL</button></div>
+        <div class="job-filters" aria-label="Filter saved jobs">
+          <input id="filterQuery" type="search" placeholder="Role or company" aria-label="Filter by role or company" />
+          <input id="filterSkill" type="search" placeholder="Skill" aria-label="Filter by skill" />
+          <input id="filterLocation" type="search" placeholder="Location" aria-label="Filter by location" />
+          <select id="filterExperience" aria-label="Filter by experience"><option value="">Any experience</option><option value="0-1">0–1 years</option><option value="1-3">1–3 years</option><option value="3+">3+ years</option></select>
+          <select id="filterMode" aria-label="Filter by work mode"><option value="">Any work mode</option><option>Remote</option><option>Hybrid</option><option>On-site</option><option>Unspecified</option></select>
+          <select id="filterSource" aria-label="Filter by source"><option value="">Any source</option><option>LinkedIn</option><option>Naukri</option><option>Indeed</option><option>Internshala</option><option>Wellfound</option><option>Other</option></select>
+        </div>
+        <div class="job-list" id="jobList" aria-live="polite"></div>
+      </div>
+    </section>
+
     <section class="section" id="contact">
       <div class="shell"><div class="contact-panel"><div><div class="section-kicker">05 / Make a connection</div><h2>Have a good problem? Let’s build something useful.</h2><p>Reach me at <a id="emailText" href="mailto:student@example.com">student@example.com</a> · <a id="phoneText" href="tel:+910000000000">+91 00000 00000</a></p></div><a class="button primary" id="contactLink" href="mailto:student@example.com">Say hello <span aria-hidden="true">↗</span></a></div></div>
     </section>
@@ -394,9 +451,10 @@
         <div class="field full"><label for="targetRolesInput">Roles you’re targeting (comma separated)</label><input id="targetRolesInput" name="targetRoles" value="Backend Engineer, AI/ML Engineer, Software Engineer" /></div>
         <div class="field"><label for="preferredLocationInput">Preferred location</label><input id="preferredLocationInput" name="preferredLocation" maxlength="80" value="India" /></div>
         <div class="field"><label for="workModesInput">Preferred work modes</label><input id="workModesInput" name="workModes" maxlength="80" value="Add remote, hybrid, or on-site" /></div>
+        <div class="field"><label for="experienceYearsInput">Years of relevant experience</label><input id="experienceYearsInput" name="experienceYears" type="number" min="0" max="50" step="0.25" value="0.75" /></div>
         <div class="field"><label for="showEmailInput">Show email on portfolio</label><select id="showEmailInput" name="showEmail"><option value="yes">Visible</option><option value="no">Hidden</option></select></div>
         <div class="field"><label for="showPhoneInput">Show phone on portfolio</label><select id="showPhoneInput" name="showPhone"><option value="yes">Visible</option><option value="no">Hidden</option></select></div>
-        <p class="field full" style="color:var(--muted);font-size:10px;margin:0">Visibility settings control the contact section. This public copy uses example contact details. Replace them in Edit portfolio before sharing.</p>
+        <p class="field full" style="color:var(--muted);font-size:10px;margin:0">Visibility settings control the contact section. Resume PDF is not included in this public portfolio.</p>
         <div class="field"><label for="emailInput">Contact email</label><input id="emailInput" name="email" type="email" maxlength="100" value="hello@example.com" /></div>
         <div class="field"><label for="phoneInput">Phone</label><input id="phoneInput" name="phone" type="tel" maxlength="24" value="+91 00000 00000" /></div>
         <div class="field full"><label for="bioInput">Short introduction</label><textarea id="bioInput" name="bio" maxlength="260">I enjoy turning thoughtful ideas into useful digital experiences. This is where my projects, skills, and learning journey come together.</textarea></div>
@@ -469,10 +527,28 @@
       <img class="qr-preview" id="qrImage" alt="QR code for the public portfolio link" hidden />
     </div>
   </dialog>
+  <dialog id="jobDialog" aria-labelledby="jobDialogTitle">
+    <form id="jobForm">
+      <div class="dialog-head"><h2 id="jobDialogTitle">Save a job link</h2><button class="icon-button" id="jobClose" type="button" aria-label="Close">×</button></div>
+      <div class="job-form-grid">
+        <div class="field"><label for="jobTitleInput">Role title *</label><input id="jobTitleInput" name="title" required maxlength="100" /></div>
+        <div class="field"><label for="jobCompanyInput">Company *</label><input id="jobCompanyInput" name="company" required maxlength="100" /></div>
+        <div class="field full"><label for="jobUrlInput">Job listing URL *</label><input id="jobUrlInput" name="url" type="url" placeholder="https://…" required /></div>
+        <div class="field"><label for="jobSourceInput">Source</label><select id="jobSourceInput" name="source"><option>Auto-detect</option><option>LinkedIn</option><option>Naukri</option><option>Indeed</option><option>Internshala</option><option>Wellfound</option><option>Other</option></select></div>
+        <div class="field"><label for="jobLocationInput">Location</label><input id="jobLocationInput" name="location" maxlength="100" /></div>
+        <div class="field"><label for="jobModeInput">Work mode</label><select id="jobModeInput" name="mode"><option>Unspecified</option><option>Remote</option><option>Hybrid</option><option>On-site</option></select></div>
+        <div class="field"><label for="jobExperienceInput">Minimum experience (years)</label><input id="jobExperienceInput" name="experience" type="number" min="0" max="50" step="0.5" placeholder="Not specified" /></div>
+        <div class="field full"><label for="jobSkillsInput">Required skills (comma separated)</label><textarea id="jobSkillsInput" name="skills" placeholder="Python, FastAPI, PostgreSQL"></textarea></div>
+        <div class="field full"><label for="jobRequirementsInput">Role requirements (comma separated)</label><textarea id="jobRequirementsInput" name="requirements" placeholder="Build APIs, collaborate with product teams"></textarea></div>
+        <p class="job-form-help">Add requirements from the listing to get an explainable profile comparison. Application details are completed on the employer's site.</p>
+        <div class="settings-actions"><button class="button primary" type="submit">Save to feed</button><button class="button" id="jobCancel" type="button">Cancel</button></div>
+      </div>
+    </form>
+  </dialog>
   <div class="preview-pill" id="previewPill">Preview mode · local only</div>
   <script>
     const defaults = {
-      name: 'Shivani Sankadiya', role: 'Software Engineer · Backend, AI/ML & Automation', location: 'India', targetRoles: 'Backend Engineer, AI/ML Engineer, Software Engineer', preferredLocation: 'India', workModes: 'Add remote, hybrid, or on-site preference', showEmail: 'yes', showPhone: 'yes', email: 'student@example.com', phone: '+91 00000 00000',
+      name: 'Shivani Sankadiya', role: 'Software Engineer · Backend, AI/ML & Automation', location: 'India', targetRoles: 'Backend Engineer, AI/ML Engineer, Software Engineer', preferredLocation: 'India', workModes: 'Add remote, hybrid, or on-site preference', experienceYears: '0.75', showEmail: 'yes', showPhone: 'yes', email: 'student@example.com', phone: '+91 00000 00000',
       bio: 'Software engineer focused on building reliable backend systems, AI-assisted tools, and data-driven applications. MCA graduate from NIT Warangal (CGPA 8.50); at Zenoti, I built automation and reporting workflows for production teams.',
       primary: 'Python, C++, Java, JavaScript, SQL, Data Structures & Algorithms, OOP, DBMS, Multithreading, Async Programming, FastAPI, REST APIs, LLM Integration, Prompt Engineering',
       secondary: 'SQLAlchemy, JWT, bcrypt, Redis, Pytest, GitHub Actions, CI/CD, AWS, AWS Athena, boto3, AWS Wrangler, Pandas, Excel, PostgreSQL, MySQL, SQLite, HTML, CSS, Tailwind CSS, Chart.js, Data Validation, Data Processing, Data Extraction, API Integration, Automation Testing',
@@ -506,6 +582,14 @@
       'xgboost': ['https://github.com/SHIVANISANKADIYA/Bitcoin', 'Bitcoin project source'],
       'random forest': ['https://github.com/SHIVANISANKADIYA/Bitcoin', 'Bitcoin project source'],
       'scikit-learn': ['https://github.com/SHIVANISANKADIYA/Bitcoin', 'Bitcoin project source'],
+      'fastapi': ['https://github.com/SHIVANISANKADIYA', 'Profile evidence: ROI HyperConnect report tool'],
+      'rest apis': ['https://github.com/SHIVANISANKADIYA', 'Profile evidence: backend engineering experience'],
+      'llm integration': ['https://github.com/SHIVANISANKADIYA', 'Profile evidence: LLM integrations'],
+      'prompt engineering': ['https://github.com/SHIVANISANKADIYA', 'Profile evidence: prompt engineering'],
+      'aws athena': ['https://github.com/SHIVANISANKADIYA', 'Profile evidence: AWS data analysis'],
+      'boto3': ['https://github.com/SHIVANISANKADIYA', 'Profile evidence: AWS data analysis'],
+      'pytest': ['https://github.com/SHIVANISANKADIYA', 'Profile evidence: 146-test suite'],
+      'github actions': ['https://github.com/SHIVANISANKADIYA', 'Profile evidence: CI/CD pipeline']
     };
     const skillProgress = (() => { try { return JSON.parse(localStorage.getItem('careerspace-skill-progress') || '{}'); } catch { return {}; } })();
     function notify(message) {
@@ -554,6 +638,46 @@
       let safeUrl = ''; try { const parsed = new URL(profile[key] || ''); if (parsed.protocol === 'https:') safeUrl = parsed.href; } catch {}
       anchor.href = safeUrl || '#'; anchor.hidden = !safeUrl; empty.hidden = !!safeUrl;
     }
+    const jobSources = [
+      ['LinkedIn','https://www.linkedin.com/jobs/','Browse job listings on LinkedIn'],
+      ['Naukri','https://www.naukri.com/','Browse roles on Naukri'],
+      ['Indeed','https://in.indeed.com/','Browse jobs on Indeed India'],
+      ['Internshala','https://internshala.com/jobs/','Browse jobs and internships'],
+      ['Wellfound','https://wellfound.com/jobs','Browse startup roles']
+    ];
+    const jobStoreKey = 'careerspace-saved-jobs-v1';
+    let savedJobs = (() => { try { const data=JSON.parse(localStorage.getItem(jobStoreKey)||'[]'); return Array.isArray(data)?data:[]; } catch { return []; } })();
+    function saveJobs() { localStorage.setItem(jobStoreKey, JSON.stringify(savedJobs)); }
+    function splitTerms(value) { return String(value||'').split(/[,\n]/).map(x=>x.trim()).filter(Boolean); }
+    function renderJobSources() {
+      const root=document.getElementById('jobSources'); root.replaceChildren();
+      for (const [name,url,description] of jobSources) { const card=document.createElement('article'); card.className='job-source-card'; const heading=document.createElement('strong'); heading.textContent=name; const copy=document.createElement('p'); copy.textContent=description; const link=document.createElement('a'); link.href=url; link.target='_blank'; link.rel='noopener noreferrer'; link.textContent='Browse source ↗'; card.append(heading,copy,link); root.append(card); }
+    }
+    function jobMatch(job) {
+      const profileSkills=splitTerms([profile.primary,profile.secondary,profile.extra].join(','));
+      const norm=value=>String(value||'').toLowerCase().replace(/[^a-z0-9+#.]/g,'');
+      const required=job.skills||[]; const matched=required.filter(item=>profileSkills.some(skill=>norm(skill)===norm(item)||norm(skill).includes(norm(item))||norm(item).includes(norm(skill))));
+      const skills=required.length?Math.round(matched.length/required.length*100):null;
+      const expReq=Number(job.experience); const expDates=profile.experienceDates||''; const expProvided=profile.experienceYears!==undefined?Number(profile.experienceYears):(/\d{4}/.test(expDates)?1:0);
+      const experience=Number.isFinite(expReq)&&job.experience!==''? (expReq===0?100:Math.min(100,Math.round(expProvided/expReq*100))):null;
+      const corpus=[profile.bio,profile.experienceTitle,profile.experienceSummary,profile.educationTitle,profile.educationSchool,profile.p1Title,profile.p1Desc,profile.p1Approach,profile.p1Outcome,profile.p2Title,profile.p2Desc,profile.p2Approach,profile.p2Outcome,profile.p3Title,profile.p3Desc,profile.p3Approach,profile.p3Outcome,...profileSkills].join(' ').toLowerCase();
+      const reqs=job.requirements||[]; const reqMatched=reqs.filter(req=>corpus.includes(req.toLowerCase())); const requirements=reqs.length?Math.round(reqMatched.length/reqs.length*100):null;
+      const components=[[skills,50],[experience,30],[requirements,20]].filter(([score])=>score!==null); const overall=components.length?Math.round(components.reduce((sum,[score,weight])=>sum+score*weight,0)/components.reduce((sum,[,weight])=>sum+weight,0)):null;
+      return {overall,skills,experience,requirements,matched:[...matched,...reqMatched],missing:[...required.filter(x=>!matched.includes(x)),...reqs.filter(x=>!reqMatched.includes(x))]};
+    }
+    function canonicalJobUrl(raw) { try { const u=new URL(raw); if(!['http:','https:'].includes(u.protocol))return ''; ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','trk','ref'].forEach(k=>u.searchParams.delete(k)); u.hash=''; return u.href.replace(/\/$/,''); } catch { return ''; } }
+    function renderJobs() {
+      const root=document.getElementById('jobList'); root.replaceChildren();
+      const query=document.getElementById('filterQuery').value.toLowerCase(); const skill=document.getElementById('filterSkill').value.toLowerCase(); const loc=document.getElementById('filterLocation').value.toLowerCase(); const expFilter=document.getElementById('filterExperience').value; const mode=document.getElementById('filterMode').value; const source=document.getElementById('filterSource').value;
+      const filtered=savedJobs.filter(job=>{ const hay=`${job.title} ${job.company}`.toLowerCase(); if(query&&!hay.includes(query))return false; if(skill&&!(job.skills||[]).some(s=>s.toLowerCase().includes(skill)))return false; if(loc&&!String(job.location).toLowerCase().includes(loc))return false; if(mode&&job.mode!==mode)return false; if(source&&job.source!==source)return false; const e=Number(job.experience); if(expFilter==='0-1'&&!(e>=0&&e<=1))return false; if(expFilter==='1-3'&&!(e>1&&e<=3))return false; if(expFilter==='3+'&&!(e>3))return false; return true;});
+      document.getElementById('jobCount').textContent=`${filtered.length} of ${savedJobs.length} saved ${savedJobs.length===1?'job':'jobs'} · Stored only in this browser`;
+      if(!filtered.length){const empty=document.createElement('div');empty.className='job-empty';empty.textContent=savedJobs.length?'No saved roles match these filters.':'No jobs saved yet. Browse a job board above, then paste a listing URL to build your feed.';root.append(empty);return;}
+      for(const job of filtered){const match=jobMatch(job);const card=document.createElement('article');card.className='job-card';const head=document.createElement('div');head.className='job-card-head';const info=document.createElement('div');const title=document.createElement('h3');title.textContent=job.title;const meta=document.createElement('p');meta.className='job-meta';meta.textContent=`${job.company} · ${job.source} · ${job.location||'Location not specified'} · ${job.mode}${job.experience!==''?` · ${job.experience}+ yrs`:''}`;info.append(title,meta);head.append(info);if(match.overall!==null){const score=document.createElement('div');score.className='job-score';score.textContent=`${match.overall}%`;const small=document.createElement('small');small.textContent='profile match';score.append(small);head.append(score);}card.append(head);
+        if(job.skills?.length){const badges=document.createElement('div');badges.className='job-badges';job.skills.forEach(s=>{const b=document.createElement('span');b.className='job-badge';b.textContent=s;badges.append(b);});card.append(badges);}
+        const breakdown=document.createElement('div');breakdown.className='job-match';const grid=document.createElement('div');grid.className='job-match-grid';[['Skills',match.skills],['Experience',match.experience],['Requirements',match.requirements]].forEach(([label,score])=>{const cell=document.createElement('div');cell.className='job-match-cell';const strong=document.createElement('strong');strong.textContent=score===null?'—':`${score}%`;cell.append(strong,document.createTextNode(label));grid.append(cell);});breakdown.append(grid);const explanation=document.createElement('p');explanation.className='job-match-details';if(match.overall===null)explanation.textContent='Add skills and requirements when saving a listing to see a comparison. Scores are keyword guidance based on the information provided, not a hiring prediction.';else explanation.textContent=`Matched: ${match.matched.length?match.matched.join(', '):'none identified'} · Missing: ${match.missing.length?match.missing.join(', '):'none identified'}. Scores are guidance only; listing details may be incomplete.`;breakdown.append(explanation);card.append(breakdown);
+        const actions=document.createElement('div');actions.className='job-card-actions';const apply=document.createElement('a');apply.className='button primary small';apply.href=job.url;apply.target='_blank';apply.rel='noopener noreferrer';apply.textContent='Open application ↗';const stage=document.createElement('select');stage.setAttribute('aria-label',`Application stage for ${job.title}`);['Saved','Applied','Interview','Offer','Rejected'].forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;if((job.stage||'Saved')===s)o.selected=true;stage.append(o);});stage.addEventListener('change',()=>{job.stage=stage.value;saveJobs();});const del=document.createElement('button');del.className='button small';del.type='button';del.textContent='Remove';del.addEventListener('click',()=>{savedJobs=savedJobs.filter(item=>item.id!==job.id);saveJobs();renderJobs();});actions.append(apply,stage,del);card.append(actions);root.append(card);
+      }
+    }
     function applyProfile() {
       document.querySelectorAll('.profile-name').forEach(el => el.textContent = profile.name || defaults.name);
       document.getElementById('nameText').textContent = profile.name || defaults.name;
@@ -582,6 +706,7 @@
       renderDemo('p1Demo','p1DemoLink','p1DemoNone'); renderDemo('p2Demo','p2DemoLink','p2DemoNone');
       renderDemo('p3Demo','p3DemoLink','p3DemoNone');
       renderCredentials(profile.credentials || '');
+      renderJobs();
       document.title = `${profile.name || 'Student'} — CareerSpace Portfolio`;
     }
     function openEditor() {
@@ -613,7 +738,7 @@
     }
     function buildRecruiterText() {
       const roles = (profile.targetRoles || '').split(',').map(x => x.trim()).filter(Boolean);
-      const lines = [profile.name, profile.role, `Location: ${profile.preferredLocation || profile.location || 'Not specified'}`, `Work preferences: ${profile.workModes || 'Not specified'}`, `Target roles: ${roles.join(', ') || 'Not specified'}`, '', profile.bio, '', 'EXPERIENCE', `${profile.experienceTitle} · ${profile.experienceDates}`, profile.experienceSummary, '', 'FEATURED PROJECTS', `${profile.p1Title}: ${profile.p1Problem} Approach: ${profile.p1Approach} Outcome: ${profile.p1Outcome}`, `Source: https://github.com/SHIVANISANKADIYA/TimeUP_Extension`, `${profile.p2Title}: ${profile.p2Problem} Approach: ${profile.p2Approach} Outcome: ${profile.p2Outcome}`, `Source: https://github.com/SHIVANISANKADIYA/Political_detection`, `${profile.p3Title}: ${profile.p3Problem} Approach: ${profile.p3Approach} Outcome: ${profile.p3Outcome}`, `Source: https://github.com/SHIVANISANKADIYA/Bitcoin`, '', 'PRIMARY SKILLS', profile.primary, '', 'EDUCATION', `${profile.educationTitle} · ${profile.educationDates}`, profile.educationSchool, '', 'ACHIEVEMENTS', `${profile.certificateTitle} — ${profile.certificateSummary}`, '', 'PROFILES', 'GitHub: https://github.com/SHIVANISANKADIYA', 'LinkedIn: https://linkedin.com/in/shivani-sankadiya910'];
+      const lines = [profile.name, profile.role, `Location: ${profile.preferredLocation || profile.location || 'Not specified'}`, `Work preferences: ${profile.workModes || 'Not specified'}`, `Target roles: ${roles.join(', ') || 'Not specified'}`, '', profile.bio, '', 'EXPERIENCE', `${profile.experienceTitle} · ${profile.experienceDates}`, profile.experienceSummary, '', 'FEATURED PROJECTS', `${profile.p1Title}: ${profile.p1Problem} Approach: ${profile.p1Approach} Outcome: ${profile.p1Outcome}`, `Source: https://github.com/SHIVANISANKADIYA/TimeUP_Extension`, `${profile.p2Title}: ${profile.p2Problem} Approach: ${profile.p2Approach} Outcome: ${profile.p2Outcome}`, `Source: https://github.com/SHIVANISANKADIYA/Political_detection`, `${profile.p3Title}: ${profile.p3Problem} Approach: ${profile.p3Approach} Outcome: ${profile.p3Outcome}`, `Source: https://github.com/SHIVANISANKADIYA/Bitcoin`, '', 'PRIMARY SKILLS', profile.primary, '', 'EDUCATION', `${profile.educationTitle} · ${profile.educationDates}`, profile.educationSchool, '', 'ACHIEVEMENTS', `${profile.certificateTitle} — ${profile.certificateSummary}`, '', 'PROFILES', 'GitHub: https://github.com/SHIVANISANKADIYA', 'LinkedIn: https://linkedin.com/in/shivani-sankadiya910', 'Resume PDF is not included in this public portfolio.'];
       if (profile.showEmail !== 'no') lines.push(`Email: ${profile.email || defaults.email}`);
       if (profile.showPhone !== 'no') lines.push(`Phone: ${profile.phone || defaults.phone}`);
       return lines.join('\n');
@@ -637,6 +762,14 @@
       root.append(links); document.getElementById('copySnapshot').dataset.summary = text;
     }
     document.getElementById('yearText').textContent = new Date().getFullYear();
+    renderJobSources();
+    const jobDialog=document.getElementById('jobDialog'); const jobForm=document.getElementById('jobForm');
+    document.getElementById('addJobOpen').addEventListener('click',()=>jobDialog.showModal());
+    document.getElementById('jobClose').addEventListener('click',()=>jobDialog.close());
+    document.getElementById('jobCancel').addEventListener('click',()=>jobDialog.close());
+    jobDialog.addEventListener('click',event=>{if(event.target===jobDialog)jobDialog.close();});
+    jobForm.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(jobForm);const url=canonicalJobUrl(data.get('url'));if(!url){notify('Enter a valid http or https job listing URL.');return;}const parsed=new URL(url);const host=parsed.hostname.toLowerCase();const sourceMap=[['linkedin.com','LinkedIn'],['naukri.com','Naukri'],['indeed.','Indeed'],['internshala.com','Internshala'],['wellfound.com','Wellfound']];let source=data.get('source');if(source==='Auto-detect')source=sourceMap.find(([domain])=>host.includes(domain))?.[1]||'Other';const title=String(data.get('title')).trim();const company=String(data.get('company')).trim();const duplicate=savedJobs.some(j=>canonicalJobUrl(j.url)===url||(j.title.toLowerCase()===title.toLowerCase()&&j.company.toLowerCase()===company.toLowerCase()&&j.location.toLowerCase()===String(data.get('location')).trim().toLowerCase()));if(duplicate){notify('This job is already in your feed.');return;}savedJobs.unshift({id:crypto.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random()}`,title,company,url,source,location:String(data.get('location')).trim(),mode:String(data.get('mode')),experience:String(data.get('experience')),skills:splitTerms(data.get('skills')),requirements:splitTerms(data.get('requirements')),stage:'Saved',createdAt:new Date().toISOString()});saveJobs();renderJobs();jobForm.reset();jobDialog.close();notify('Job saved to this browser.');});
+    ['filterQuery','filterSkill','filterLocation','filterExperience','filterMode','filterSource'].forEach(id=>document.getElementById(id).addEventListener('input',renderJobs));
     document.getElementById('editOpen').addEventListener('click', openEditor);
     document.getElementById('credentialsEdit').addEventListener('click', () => { openEditor(); setTimeout(() => form.elements.credentials.focus(), 0); });
     document.getElementById('editClose').addEventListener('click', () => dialog.close());
@@ -717,3 +850,5 @@
   </script>
 </body>
 </html>
+
+
