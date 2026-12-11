@@ -9,7 +9,7 @@ A responsive, single-page portfolio prototype built with plain HTML, CSS, and Ja
 - Portfolio sections for projects, priority-based skills, education, experience, certificates, and contact
 - Profile editor for contact details, skill groups, featured projects, education, experience, and achievements; edits are saved in browser local storage
 - Editable case-study stories with role, problem, approach, outcome, tags, and optional live demo URLs
-- Skill progress markers and evidence links to projects or resume details
+- Skill progress markers and evidence links to public project sources
 - Optional credential verification links and local job-description keyword highlighting, including listed matches and relevant keywords missing from the profile
 - Recruiter snapshot with career preferences, experience, selected projects, skills, education, and downloadable or copyable plain-text summary
 - Editable target roles, location and work-mode preferences, plus controls to hide public email or phone contact details
