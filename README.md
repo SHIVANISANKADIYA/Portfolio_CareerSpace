@@ -25,3 +25,5 @@ The public repository omits the resume PDF and uses placeholder contact details.
 
 Open `index.html` in a browser. Use **Edit portfolio** to customize the profile. The portrait, certificate, and muted looping backdrop are in `assets/`.
 
+
+
