@@ -4,11 +4,12 @@ A responsive, single-page portfolio prototype built with plain HTML, CSS, and Ja
 
 ## Included
 
-- Cinematic dark theme with a CSS 3D-inspired illustration, reduced-motion support, and a recruiter-friendly light theme
+- Cinematic dark theme with a softly animated ambient gradient backdrop and a recruiter-friendly light theme
 - Portfolio sections for projects, skills, education, experience, certificates, and contact
 - Student portrait and Build with Codex certificate, published with the student's permission
 - Editable profile, project stories, skill groups, and local preview settings
 - CareerSpace job hub with browse links for LinkedIn, Naukri, Indeed, Internshala, and Wellfound
+- Featured Talent Market Scout Agent project linking to its GitHub repository
 - Save a public job URL into a deduplicated feed; filter saved roles by title/company, skill, location, experience, work mode, and source
 - Compare a saved job to profile skills, experience, and listing requirements with matched and missing terms
 - Track Saved, Applied, Interview, Offer, and Rejected stages; application links open the original listing
@@ -22,4 +23,5 @@ The public repository omits the resume PDF and uses placeholder contact details.
 
 ## Local setup
 
-Open `index.html` in a browser. Use **Edit portfolio** to customize the profile. The portrait and certificate are in `assets/`.
+Open `index.html` in a browser. Use **Edit portfolio** to customize the profile. The portrait, certificate, and muted looping backdrop are in `assets/`.
+

@@ -24,8 +24,11 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 92px; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; isolation:isolate; }
     body::before { content:""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .13; background-image: radial-gradient(#fff 0.5px, transparent 0.5px); background-size: 5px 5px; mask-image: linear-gradient(180deg, black, transparent 72%); }
+    .backdrop-ambient { position:fixed; inset:-12%; z-index:-2; pointer-events:none; opacity:.32; filter:blur(54px); background:radial-gradient(ellipse at 15% 20%,rgba(87,57,195,.42),transparent 38%),radial-gradient(ellipse at 82% 32%,rgba(17,112,148,.34),transparent 34%),radial-gradient(ellipse at 65% 86%,rgba(141,43,143,.3),transparent 40%); animation:ambient-drift 34s ease-in-out infinite alternate; }
+    .backdrop-shade { position:fixed; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(115deg,rgba(9,10,14,.58),rgba(9,10,14,.34) 48%,rgba(9,10,14,.62)),linear-gradient(180deg,rgba(9,10,14,.2),rgba(9,10,14,.68)); }
+    @keyframes ambient-drift { from { transform:translate3d(-1.5%,0,0) scale(.98); } to { transform:translate3d(1.5%,1%,0) scale(1.04); } }
     a { color: inherit; text-decoration: none; }
     button, input, textarea { font: inherit; }
     button { color: inherit; }
@@ -165,9 +168,18 @@
     .job-intro-note { border:1px solid var(--line); border-radius:13px; padding:13px 16px; color:var(--muted); font-size:12px; line-height:1.6; margin:18px 0; background:var(--surface); }
     .job-source-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:11px; }
     .job-source-card { display:flex; flex-direction:column; gap:8px; min-height:132px; padding:16px; border:1px solid var(--line); border-radius:15px; background:var(--surface); }
+    .job-source-card,.job-card { transition:transform .2s,border-color .2s,box-shadow .2s; }
+    .job-source-card:hover,.job-card:hover { transform:translateY(-3px); border-color:rgba(217,250,113,.32); box-shadow:0 16px 40px rgba(0,0,0,.2); }
     .job-source-card strong { font-size:14px; }
     .job-source-card p { color:var(--muted); font-size:11px; line-height:1.5; margin:0; flex:1; }
     .job-source-card a { font-size:11px; color:var(--acid); font-weight:750; }
+    .scout-feature { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:18px; margin:18px 0 16px; padding:clamp(20px,3vw,30px); border:1px solid rgba(217,250,113,.25); border-radius:20px; overflow:hidden; background:linear-gradient(115deg,rgba(217,250,113,.12),rgba(183,167,255,.08) 60%,rgba(17,19,25,.86)); }
+    .scout-icon { display:grid; place-items:center; width:54px; height:54px; border-radius:16px; color:#12140b; background:var(--acid); font-size:23px; font-weight:900; box-shadow:0 10px 40px rgba(217,250,113,.18); }
+    .scout-copy .section-kicker { color:var(--acid); }
+    .scout-copy h3 { margin:5px 0; font-size:clamp(18px,2.6vw,26px); letter-spacing:-.04em; }
+    .scout-copy p { max-width:680px; margin:0; color:#c0c2cc; font-size:12px; line-height:1.65; }
+    .scout-tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:11px; }
+    .scout-tags span { border:1px solid var(--line); border-radius:999px; padding:4px 9px; color:#d2d3dc; font-size:10px; }
     .job-toolbar { display:flex; align-items:end; justify-content:space-between; gap:16px; margin:30px 0 14px; }
     .job-filters { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:9px; margin:14px 0 18px; }
     .job-filters input,.job-filters select,.job-form-grid input,.job-form-grid select,.job-form-grid textarea { width:100%; border:1px solid var(--line); border-radius:10px; padding:10px 11px; background:#0b0d12; color:var(--text); font:inherit; font-size:12px; }
@@ -196,6 +208,7 @@
     .job-empty { border:1px dashed var(--line); border-radius:14px; padding:24px; color:var(--muted); text-align:center; font-size:12px; }
     @media (max-width:900px) { .job-filters { grid-template-columns:repeat(3,minmax(0,1fr)); } }
     @media (max-width:620px) { .job-toolbar { align-items:flex-start; flex-direction:column; } .job-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } .job-form-grid { grid-template-columns:1fr; padding:16px; } .job-form-grid .full,.job-form-help { grid-column:auto; } .job-match-grid { grid-template-columns:1fr 1fr 1fr; } }
+    @media (max-width:620px) { .scout-feature { grid-template-columns:auto 1fr; gap:13px; } .scout-feature > .button { grid-column:1/-1; width:100%; } .scout-icon { width:44px;height:44px; } }
     .tailor-banner { display:none; position:sticky; top:76px; z-index:15; padding:10px 18px; background:var(--acid); color:#10120a; font-size:12px; text-align:center; font-weight:700; }
     body.tailored .tailor-banner { display:flex; flex-direction:column; align-items:center; gap:6px; }
     .match-highlight { outline:2px solid var(--acid) !important; outline-offset:3px; box-shadow:0 0 25px rgba(217,250,113,.18); }
@@ -207,6 +220,8 @@
     body.theme-clean { color-scheme:light; --bg:#f5f5f0; --surface:#fff; --surface-2:#eceee9; --line:rgba(27,32,40,.16); --muted:#5f6570; --text:#171a20; --acid:#557400; --lavender:#5c45ad; --orange:#c5482e; }
     body.theme-clean::before { opacity:.035; }
     body.theme-clean .topbar { background:rgba(245,245,240,.9); border-color:var(--line); }
+    body.theme-clean .backdrop-ambient { opacity:.14; }
+    body.theme-clean .backdrop-shade { background:linear-gradient(115deg,rgba(245,245,240,.79),rgba(245,245,240,.68) 48%,rgba(245,245,240,.84)); }
     body.theme-clean .nav-links,.theme-clean .hero-copy,.theme-clean .meta-pill,.theme-clean .section-intro,.theme-clean .project-info p,.theme-clean .timeline-item p,.theme-clean .contact-panel p,.theme-clean footer { color:#5f6570; }
     body.theme-clean .project-card,.theme-clean .skill-card,.theme-clean .contact-panel,.theme-clean .credential-card { box-shadow:0 12px 32px rgba(28,34,42,.06); }
     body.theme-clean .skill-wrap { background:#f0f1ed; border-color:#d8dad3; }
@@ -219,6 +234,7 @@
     body.no-3d .scene-grid,body.no-3d .orbital { display:none; }
     body.no-3d .portrait-card { transform:none; animation:none; border-radius:24px; }
     body.no-3d .float-card { animation:none; }
+    body.motion-off .backdrop-ambient { animation:none; }
     body.motion-off *,body.motion-off *::before,body.motion-off *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
     body.high-contrast { --line:rgba(255,255,255,.38); --muted:#d0d2da; --text:#fff; }
     body.theme-clean.high-contrast { --line:rgba(0,0,0,.45); --muted:#333; --text:#000; }
@@ -309,6 +325,8 @@
   </style>
 </head>
 <body>
+  <div class="backdrop-ambient" aria-hidden="true"></div>
+  <div class="backdrop-shade" aria-hidden="true"></div>
   <header class="topbar">
     <nav class="nav shell" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="CareerSpace home"><span class="brand-mark">C</span> careerspace<span style="color:var(--acid)">.</span></a>
@@ -420,6 +438,7 @@
       <div class="shell">
         <div class="section-head"><div><div class="section-kicker">05 / CareerSpace job hub</div><h2>Find your next role.</h2></div><p class="section-intro">Browse roles on trusted job boards, save links here, and see how each one aligns with your profile.</p></div>
         <div class="job-intro-note">Job-board accounts stay with each provider. CareerSpace does not ask for site passwords, email access, or phone access. This version saves jobs in this browser; provider feeds require approved integrations.</div>
+        <article class="scout-feature"><div class="scout-icon" aria-hidden="true">✳</div><div class="scout-copy"><div class="section-kicker">AI JOB DISCOVERY · OPEN SOURCE</div><h3>Talent Market Scout Agent</h3><p>An AI-powered talent-market intelligence agent built with LangGraph, Gemini, the Adzuna API, and FastAPI. Explore the source code and agent workflow on GitHub.</p><div class="scout-tags"><span>LangGraph</span><span>Gemini</span><span>Adzuna API</span><span>FastAPI</span></div></div><a class="button primary" href="https://github.com/SHIVANISANKADIYA/talent-market-scout-agent" target="_blank" rel="noopener noreferrer">Explore agent ↗</a></article>
         <div class="job-source-grid" id="jobSources"></div>
         <div class="job-toolbar"><div><h3 style="margin:0">Your job feed</h3><p class="section-intro" id="jobCount" style="margin:4px 0 0">Saved jobs stay on this device.</p></div><button class="button primary" id="addJobOpen" type="button">＋ Save a job URL</button></div>
         <div class="job-filters" aria-label="Filter saved jobs">
